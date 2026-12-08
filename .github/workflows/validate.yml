@@ -1,0 +1,15 @@
+name: Validate detection pack
+# Thin caller: the five-stage pipeline lives in the org .github repo
+# (DESIGN.md section 12.3). A red run here blocks the merge; detection
+# PRs are human-merge-only regardless (see README, Merge law).
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    uses: swcstudiospace/.github/.github/workflows/detection-pipeline.yml@590aa97c40abb20838bc34990d0e943282201d98
+    with:
+      corpus-path: .

@@ -1,0 +1,4 @@
+# Detection content is owner-reviewed: rules define what the org can see.
+# CODEOWNERS here routes review requests; it never implies auto-merge -
+# detection PRs are human-merge-only (see README, "Merge law").
+* @swcstudiospace
