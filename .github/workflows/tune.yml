@@ -1,0 +1,14 @@
+name: Weekly detection tune
+# Calls the org Detection Tune reusable (DESIGN 12.6 step 6):
+# clusters detection-alert verdicts and files the tune report.
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tune:
+    uses: swcstudiospace/.github/.github/workflows/detection-tune.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    secrets:
+      MUSE_AUTH_JSON: ${{ secrets.MUSE_AUTH_JSON }}
