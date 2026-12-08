@@ -1,0 +1,4 @@
+{
+  "message": "sshd[1337]: fatal: buffer_get_string: bad string",
+  "host": "vps"
+}

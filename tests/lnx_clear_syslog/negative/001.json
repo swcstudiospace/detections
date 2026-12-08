@@ -1,0 +1,4 @@
+{
+  "message": "logrotate: rotating /var/log/syslog (weekly rotation)",
+  "host": "vps"
+}

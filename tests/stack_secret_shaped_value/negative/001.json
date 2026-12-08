@@ -1,0 +1,6 @@
+{
+  "kind": "note",
+  "action": "queue.claim",
+  "payload": "claimed work order redeploy-proof; no credentials involved",
+  "message": "note"
+}

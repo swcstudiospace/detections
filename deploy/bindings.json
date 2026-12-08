@@ -1,0 +1,100 @@
+{
+  "bindings": [
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "3908d64a-3c06-4091-b503-b3a94424533b"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "f9405037-bc97-4eb7-baba-167dad399b83"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "ccd55945-badd-4bae-936b-823a735d37dd"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "3883d9a0-fd0f-440f-afbb-445a2a799bb8"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "c23f104e-e496-4e93-bb22-9f3adbe72e77"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "e09eb557-96d2-4de9-ba2d-30f712a5afd3"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "af202fd3-7bff-4212-a25a-fb34606cfcbe"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "0ac15ec3-d24f-4246-aa2a-3077bb1cf90e"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "e76b413a-83d0-4b94-8e4c-85db4a5b8bdc"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "c8e35e96-19ce-4f16-aeb6-fd5588dc5365"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "bf9349b0-f510-4fc5-b2d6-1ae21eb45099"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "1204154a-0f86-4363-85b4-d089062a983c"
+    }
+  ]
+}

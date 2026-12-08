@@ -1,0 +1,6 @@
+{
+  "action": "org.add_member",
+  "actor": "org-owner",
+  "org": "swcstudiospace",
+  "message": "org.add_member"
+}
