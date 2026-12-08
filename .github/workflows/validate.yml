@@ -8,8 +8,9 @@ on:
     branches: [main]
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   validate:
     uses: swcstudiospace/.github/.github/workflows/detection-pipeline.yml@590aa97c40abb20838bc34990d0e943282201d98
     with:
-      corpus-path: .
+      corpus-ref: ${{ github.sha }}
