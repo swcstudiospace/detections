@@ -1,0 +1,4 @@
+{
+  "message": "useradd[1337]: new user: name=svc-backup, UID=0, GID=0, home=/root, shell=/bin/bash",
+  "host": "vps"
+}

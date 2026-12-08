@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "routine claim, nothing sensitive",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "audit.dependency",
+    "package_name": "cross-spawn",
+    "package_version": "7.1.2",
+    "message": "audit.dependency"
+  },
+  {
+    "kind": "note",
+    "action": "audit.dependency",
+    "package_name": "yaml",
+    "package_version": "2.3.4",
+    "message": "audit.dependency"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "action": "repository_secret_scanning.enable",
+  "actor": "repo-admin",
+  "org": "swcstudiospace",
+  "message": "repository_secret_scanning.enable"
+}

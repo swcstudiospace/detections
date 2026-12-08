@@ -1,0 +1,22 @@
+[
+  {
+    "message": "sshd[812]: Accepted publickey for ove from 100.64.0.2 port 51000 ssh2",
+    "host": "vps"
+  },
+  {
+    "message": "(root) CMD (run-parts /etc/cron.daily)",
+    "host": "vps"
+  },
+  {
+    "message": "systemd[1]: cron.service: Deactivated successfully.",
+    "host": "vps"
+  },
+  {
+    "message": "named[733]: zone example.com/IN: loaded serial 2026120801",
+    "host": "vps"
+  },
+  {
+    "message": "useradd[900]: new group: name=ove, GID=1001",
+    "host": "vps"
+  }
+]

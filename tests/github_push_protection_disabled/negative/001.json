@@ -1,0 +1,6 @@
+{
+  "action": "org.secret_scanning_push_protection_enable",
+  "actor": "org-owner",
+  "org": "swcstudiospace",
+  "message": "org.secret_scanning_push_protection_enable"
+}

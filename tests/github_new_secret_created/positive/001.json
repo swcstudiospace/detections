@@ -1,0 +1,6 @@
+{
+  "action": "repo.create_actions_secret",
+  "actor": "repo-admin",
+  "org": "swcstudiospace",
+  "message": "repo.create_actions_secret"
+}

@@ -1,0 +1,4 @@
+{
+  "message": "sshd[1337]: Accepted publickey for ove from 100.64.0.1 port 51234 ssh2",
+  "host": "vps"
+}

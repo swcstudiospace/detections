@@ -1,0 +1,20 @@
+[
+  {
+    "action": "repo.create",
+    "actor": "org-owner",
+    "org": "swcstudiospace",
+    "message": "repo.create"
+  },
+  {
+    "action": "repository_secret_scanning.enable",
+    "actor": "repo-admin",
+    "org": "swcstudiospace",
+    "message": "repository_secret_scanning.enable"
+  },
+  {
+    "action": "org.secret_scanning_push_protection_enable",
+    "actor": "org-owner",
+    "org": "swcstudiospace",
+    "message": "org.secret_scanning_push_protection_enable"
+  }
+]
