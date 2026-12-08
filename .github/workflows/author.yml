@@ -1,0 +1,22 @@
+name: Detection author
+# Calls the org Detection Author reusable (DESIGN 12.6 steps 2-3):
+# an intel drop landing in intel/ (or a repository_dispatch carrying
+# one) triggers a drafted detection PR. Human-merge-only.
+on:
+  workflow_dispatch:
+    inputs:
+      intel-path:
+        description: "Path of the intel JSON, e.g. intel/2026-12-08-cve-2026-0000.json"
+        required: true
+        type: string
+  repository_dispatch:
+    types: [intel-drop]
+permissions:
+  contents: read
+jobs:
+  author:
+    uses: swcstudiospace/.github/.github/workflows/detection-author.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    with:
+      intel-path: ${{ inputs.intel-path || github.event.client_payload.intel_path }}
+    secrets:
+      MUSE_AUTH_JSON: ${{ secrets.MUSE_AUTH_JSON }}

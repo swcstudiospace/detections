@@ -1,0 +1,15 @@
+name: Intel intake
+# Calls the org Intel Intake reusable (DESIGN 13.1): fetches the
+# admitted sources (CISA KEV), dedupes, and files new intel drops
+# as a PR. Human-merge-only: merging a drop admits it.
+on:
+  schedule:
+    - cron: "23 4 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    uses: swcstudiospace/.github/.github/workflows/intel-intake.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    secrets:
+      MUSE_AUTH_JSON: ${{ secrets.MUSE_AUTH_JSON }}

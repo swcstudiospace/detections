@@ -1,0 +1,29 @@
+name: Deploy & drift (Detection Deploy)
+# Calls the org Detection Deploy & Promote reusable (DESIGN 12.3
+# stages 7-10): on merge to main it records the deployed pack hash;
+# weekly it scans for shadow bindings that have soaked long enough
+# to propose promotion. Promote PRs are human-merge-only here.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "deploy or promote-check"
+        type: string
+        default: "deploy"
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.event_name == 'push' || inputs.mode == 'deploy'
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    with:
+      mode: deploy
+  promote:
+    if: github.event_name == 'schedule' || inputs.mode == 'promote-check'
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    with:
+      mode: promote-check
