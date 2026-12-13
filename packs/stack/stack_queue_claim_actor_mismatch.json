@@ -1,0 +1,40 @@
+{
+  "id": "f868c15c-2f03-4c80-9194-47b3676801f4",
+  "title": "Stack Work-Order Claimed by an Actor Other Than the Assignee",
+  "description": "Detects a queue.claim stack event whose actor differs from the event's assignee. The stack's task stores are the estate's work ledger; a claim by a non-assignee is either a routing defect or an actor operating outside its assignment - both are ledger-integrity events worth seeing in shadow.",
+  "status": "test",
+  "level": "medium",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://github.com/swcstudiospace/.github/blob/main/docs/catalogue.md"
+  ],
+  "tags": [
+    "attack.defense-evasion",
+    "attack.t1565"
+  ],
+  "logsource": {
+    "product": "stack",
+    "service": "events",
+    "telemetry": "Stack event stream (Substrate/Swarm task-store and queue events; same event shape as the seed stack fixtures: kind/action/actor fields)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "queue.claim"
+      },
+      {
+        "field": "actor",
+        "op": "neq_field",
+        "other_field": "assignee"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

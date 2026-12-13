@@ -1,0 +1,44 @@
+{
+  "id": "879f71a2-42cf-4cc1-aac8-203033b706aa",
+  "title": "Ledger Anchor Event on a Non-Devnet Network",
+  "description": "Detects a Substrate ledger anchor submission/verification event whose network is not Solana devnet. Estate policy is devnet-only until the owner authorises a first live anchor; any mainnet-shaped anchor event is therefore either a configuration defect or an unauthorised live submission.",
+  "status": "test",
+  "level": "critical",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://solana.com/docs"
+  ],
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "web3.anchor"
+  ],
+  "logsource": {
+    "product": "solana",
+    "service": "anchor",
+    "telemetry": "Substrate Solana devnet ledgering events (anchor.submit / anchor.verify) emitted by the stack's ledger writer"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "in",
+        "values": [
+          "anchor.submit",
+          "anchor.verify"
+        ]
+      },
+      {
+        "field": "network",
+        "op": "neq",
+        "value": "devnet"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "8458d5c4-e09b-48d2-8e7c-0912550fd781",
+  "title": "GitHub Branch Protection Removed or Destroyed",
+  "description": "Detects removal of branch protection in the org GitHub audit log (protected_branch.destroy / branch protection rule deletion). Branch protection is the estate's merge-gate enforcement surface; removing it silently disables the 5/5 + green-CI law for a repository.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+  ],
+  "tags": [
+    "attack.defense-impairment",
+    "attack.t1562.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "audit",
+    "telemetry": "GitHub audit log events streamed/exported from the org (same logsource as the seed Sigma github rules)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "in",
+        "values": [
+          "protected_branch.destroy",
+          "protected_branch.branch_protection_rule_deleted",
+          "repo.branch_protection_rule_deleted"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

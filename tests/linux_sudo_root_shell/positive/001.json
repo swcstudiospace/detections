@@ -1,0 +1,6 @@
+{
+  "service": "sudo",
+  "user": "ove",
+  "target_user": "root",
+  "command": "/bin/bash"
+}
