@@ -1,0 +1,26 @@
+[
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "claimed work order task-123 for disk-usage review; risk-score within limits",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "skip-this and sk-short are not keys; AKIA alone is a prefix, akiaiosfodnn7example is prose",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "ghp_short and gho_tooshort are not tokens; github_pat_abc neither",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "xoxb- and xapp-1 with nothing after; -----BEGIN PUBLIC KEY----- is public",
+    "message": "note"
+  }
+]

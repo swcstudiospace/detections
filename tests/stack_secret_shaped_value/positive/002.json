@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "operator pasted config containing AKIAIOSFODNN7EXAMPLE for debugging",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "temporary credential ASIAEXAMPLEEXAMPLE12 was echoed",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "token ghp_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE1 pasted into the note",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "token gho_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE1 pasted into the note",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "fine-grained github_pat_EXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLEEXAMPLE leaked",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "slack bot xoxb-EXAMPLE-EXAMPLE-EXAMPLE in a payload",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "slack app xapp-1-EXAMPLE-EXAMPLE-EXAMPLE in a payload",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "config had -----BEGIN RSA PRIVATE KEY----- header",
+    "message": "note"
+  },
+  {
+    "kind": "note",
+    "action": "queue.claim",
+    "payload": "api key sk-EXAMPLEEXAMPLEEXAMPLE1234 in the log",
+    "message": "note"
+  }
+]

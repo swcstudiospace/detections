@@ -32,6 +32,7 @@ from pathlib import Path
 
 LEVELS = {"informational", "low", "medium", "high", "critical"}
 STATUSES = {"experimental", "test", "stable", "deprecated"}
+TECHNIQUE_TAG = re.compile(r"attack\.t\d{4}(\.\d{3})?")
 OPS = {"eq", "neq", "in", "not_in", "contains", "startswith", "regex",
        "gt", "gte", "lt", "lte", "exists", "neq_field"}
 
@@ -55,29 +56,91 @@ def structural_errors(pack):
         errs.append(f"bad level: {pack['level']}")
     if not re.fullmatch(r"[0-9a-fA-F-]{36}", str(pack["id"])):
         errs.append("id is not uuid-shaped")
-    if not pack["tags"] or not all(str(t).startswith(("attack.", "web3.")) for t in pack["tags"]):
-        errs.append("tags must be non-empty attack./web3. tags")
+    tags = pack["tags"]
+    if not isinstance(tags, list) or not tags or not all(
+            str(t).startswith(("attack.", "web3.")) for t in tags):
+        errs.append("tags must be a non-empty list of attack./web3. tags")
+    elif not any(TECHNIQUE_TAG.fullmatch(str(t)) for t in tags):
+        # A web3.* or tactic-only tag is not an ATT&CK mapping.
+        errs.append("tags need an ATT&CK technique tag such as attack.t1110.001")
     q = pack["query"]
+    if not isinstance(q, dict):
+        return errs + ["query must be an object"]
     if q.get("match") not in ("all", "any"):
         errs.append("query.match must be all|any")
-    if not q.get("clauses"):
-        errs.append("query.clauses must be non-empty")
-    for c in q.get("clauses", []):
-        if c.get("op") not in OPS:
-            errs.append(f"unknown op: {c.get('op')}")
-        if c["op"] in ("in", "not_in") and not c.get("values"):
-            errs.append(f"op {c['op']} requires values[]")
-        if c["op"] == "neq_field" and not c.get("other_field"):
+    clauses = q.get("clauses")
+    if not isinstance(clauses, list) or not clauses:
+        errs.append("query.clauses must be a non-empty list")
+        clauses = []
+    for c in clauses:
+        if not isinstance(c, dict):
+            errs.append(f"clause must be an object: {c!r}")
+            continue
+        op = c.get("op")
+        if op not in OPS:
+            errs.append(f"unknown op: {op}")
+        if op in ("in", "not_in") and not c.get("values"):
+            errs.append(f"op {op} requires values[]")
+        if op == "neq_field" and not c.get("other_field"):
             errs.append("neq_field requires other_field")
-        if c["op"] not in ("in", "not_in", "neq_field", "exists") and "value" not in c:
-            errs.append(f"op {c['op']} requires value")
+        if op not in ("in", "not_in", "neq_field", "exists") and "value" not in c:
+            errs.append(f"op {op} requires value")
     agg = q.get("aggregate")
     if agg:
         for key in ("group_by", "window_seconds", "count_gte", "time_field"):
             if key not in agg:
                 errs.append(f"aggregate missing {key}")
-    if pack["deployment"].get("mode") not in ("shadow", "test", "production"):
+    deployment = pack["deployment"]
+    if not isinstance(deployment, dict) or deployment.get("mode") not in ("shadow", "test", "production"):
         errs.append("deployment.mode must be shadow|test|production")
+    return errs
+
+
+def integrity_errors(root, packs):
+    """Cross-file checks one pack cannot see: unique ids, the bindings
+    manifest agrees with the packs, and no fixture directory is orphaned.
+    `packs` maps stem -> pack."""
+    errs = []
+    by_id = {}
+    for stem, pack in sorted(packs.items()):
+        other = by_id.setdefault(str(pack.get("id")), stem)
+        if other != stem:
+            errs.append(f"pack id {pack.get('id')} is used by both {other} and {stem}")
+    rule_stems = {p.stem for pattern in ("*.yml", "*.yaml") for p in (root / "rules").rglob(pattern)}
+    for stem in sorted(set(packs) & rule_stems):
+        errs.append(f"pack stem {stem} is also a Sigma rule stem: both would share tests/{stem}/")
+    tests = root / "tests"
+    if tests.is_dir():
+        for d in sorted(p.name for p in tests.iterdir() if p.is_dir()):
+            if d not in packs and d not in rule_stems:
+                errs.append(f"tests/{d}/ belongs to no pack and no rule (orphaned fixtures)")
+    manifest = root / "deploy" / "pack-bindings.json"
+    if not manifest.is_file():
+        return errs + ["deploy/pack-bindings.json is missing"]
+    try:
+        entries = load_json(manifest).get("bindings")
+    except (ValueError, AttributeError) as exc:
+        return errs + [f"deploy/pack-bindings.json: unreadable: {exc}"]
+    if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
+        return errs + ["deploy/pack-bindings.json: bindings must be a list of objects"]
+    bound = {}
+    for entry in entries:
+        stem = entry.get("stem")
+        if stem in bound:
+            errs.append(f"deploy/pack-bindings.json: {stem} is bound twice")
+        bound[stem] = entry
+        pack = packs.get(stem)
+        if pack is None:
+            errs.append(f"deploy/pack-bindings.json: binds {stem}, which is not a pack")
+            continue
+        if entry.get("id") != pack.get("id"):
+            errs.append(f"deploy/pack-bindings.json: {stem} id {entry.get('id')} != pack id {pack.get('id')}")
+        pack_mode = (pack.get("deployment") or {}).get("mode")
+        if entry.get("mode") != pack_mode:
+            errs.append(
+                f"deploy/pack-bindings.json: {stem} runs {entry.get('mode')} but the pack says {pack_mode}")
+    for stem in sorted(set(packs) - set(bound)):
+        errs.append(f"pack {stem} has no entry in deploy/pack-bindings.json")
     return errs
 
 
@@ -133,7 +196,12 @@ def clause_match(clause, event):
 
 
 def parse_time(value):
-    return datetime.fromisoformat(str(value).replace("Z", "+00:00")).astimezone(timezone.utc)
+    parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        # A zone-less stamp is read as UTC, never as the runner's local time:
+        # the same fixture must behave the same on a laptop and in CI.
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 
 def pack_fires(pack, events):
@@ -145,20 +213,26 @@ def pack_fires(pack, events):
         return len(matched) > 0
     groups = {}
     for e in matched:
-        key = tuple(str(e.get(f)) for f in agg["group_by"])
+        if any(e.get(f) is None for f in agg["group_by"]):
+            continue  # unattributable: must not correlate with other ungrouped events
+        key = tuple(str(e[f]) for f in agg["group_by"])
         groups.setdefault(key, []).append(e)
-    window = agg["window_seconds"]
+    window, need = agg["window_seconds"], agg["count_gte"]
     for group in groups.values():
-        times = sorted(parse_time(e[agg["time_field"]]) for e in group)
-        for i, start in enumerate(times):
-            count = sum(1 for t in times[i:] if (t - start).total_seconds() <= window)
-            if count >= agg["count_gte"]:
+        times = []
+        for e in group:
+            try:
+                times.append(parse_time(e[agg["time_field"]]))
+            except (KeyError, TypeError, ValueError):
+                continue  # no usable timestamp: the event cannot sit inside a window
+        times.sort()
+        left = 0
+        for right, stamp in enumerate(times):
+            while (stamp - times[left]).total_seconds() > window:
+                left += 1
+            if right - left + 1 >= need:
                 return True
     return False
-
-
-def discover_packs(root):
-    return sorted((root / "packs").rglob("*.json")),
 
 
 def main():
@@ -190,6 +264,9 @@ def main():
         else:
             print(f"valid   {pf} [{pack['id']}] mode={pack['deployment']['mode']}")
     print(f"schema validation mode: {mode}")
+    for err in integrity_errors(root, packs):
+        failures += 1
+        print(f"INVALID integrity: {err}")
     if args.command == "validate":
         return 1 if failures else 0
     # run fixtures
