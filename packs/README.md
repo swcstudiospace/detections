@@ -40,6 +40,15 @@ for aggregate packs).
 - `aggregate` (optional): clauses filter events first; a group must then
   reach `count_gte` matching events inside one `window_seconds` window.
 
+## Production evaluation
+
+`pack_runner.py evaluate --root . --events <inbox> --verdicts <file>` runs the packs
+bound in `deploy/pack-bindings.json` over an events inbox (schema:
+`docs/dac/event-schema.md` in swcstudiospace/.github) and appends verdicts. A
+non-aggregate pack verdicts per matching event; an aggregate pack verdicts once per
+non-overlapping burst. Verdict identity matches the org harness, so re-reading an
+inbox never re-verdicts. `ops/vps/detections-evaluator-run` runs both evaluators.
+
 ## Rules of the house
 
 - Every pack carries ATT&CK tags (plus `web3.*` tags for Web3 packs) and

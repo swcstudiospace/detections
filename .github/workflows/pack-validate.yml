@@ -1,19 +1,16 @@
 name: Validate JSON query packs
 # Wave 5 (SPE-47681): CI trigger wiring for the JSON query packs.
-# Path-filtered on the pack surface, plus manual dispatch and a
-# repository_dispatch hook (`pack-validate`) so other estate automation
-# (e.g. the intel-intake flow) can request a re-validation without a PR.
+# Runs on every pull request (no path filter) so it can be a required check:
+# a filtered check that never reports blocks PRs that do not touch packs, and
+# leaving it optional lets a pack PR merge red. Pushes to main stay filtered
+# on the pack surface. Manual dispatch and a repository_dispatch hook
+# (`pack-validate`) let other estate automation (e.g. the intel-intake flow)
+# request a re-validation without a PR.
 # This gate validates pack shape and fixture behaviour only; deployment
 # stays shadow-first via deploy/pack-bindings.json and detection PRs in
 # this repository are human-merge-only (see README, Merge law).
 on:
   pull_request:
-    paths:
-      - "packs/**"
-      - "tests/**"
-      - "tools/pack_runner/**"
-      - "deploy/pack-bindings.json"
-      - ".github/workflows/pack-validate.yml"
   push:
     branches: [main]
     paths:
