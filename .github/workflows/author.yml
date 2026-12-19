@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   author:
-    uses: swcstudiospace/.github/.github/workflows/detection-author.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    uses: swcstudiospace/.github/.github/workflows/detection-author.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     with:
       intel-path: ${{ inputs.intel-path || github.event.client_payload.intel_path }}
     secrets:

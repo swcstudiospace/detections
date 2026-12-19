@@ -9,6 +9,6 @@ permissions:
   contents: read
 jobs:
   tune:
-    uses: swcstudiospace/.github/.github/workflows/detection-tune.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    uses: swcstudiospace/.github/.github/workflows/detection-tune.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     secrets:
       MUSE_AUTH_JSON: ${{ secrets.MUSE_AUTH_JSON }}

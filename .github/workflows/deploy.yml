@@ -19,11 +19,11 @@ permissions:
 jobs:
   deploy:
     if: github.event_name == 'push' || inputs.mode == 'deploy'
-    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     with:
       mode: deploy
   promote:
     if: github.event_name == 'schedule' || inputs.mode == 'promote-check'
-    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@215281afc3e752b6b4002dd8f31eeb9cb60212b7
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     with:
       mode: promote-check
