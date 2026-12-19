@@ -19,7 +19,7 @@ jobs:
       contents: write
       pull-requests: write
       issues: read
-    uses: swcstudiospace/.github/.github/workflows/detection-author.yml@95c59cd595c73173da76d684f996e3092fea55db
+    uses: swcstudiospace/.github/.github/workflows/detection-author.yml@ca80542461d1b135a501fdfa41c3ef831169547b
     with:
       intel-path: ${{ inputs.intel-path || github.event.client_payload.intel_path }}
     secrets:
