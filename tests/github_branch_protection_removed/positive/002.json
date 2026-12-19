@@ -1,0 +1,5 @@
+{
+  "action": "repo.branch_protection_rule_deleted",
+  "repo": "swcstudiospace/detections",
+  "actor": "SomeRandmGuyy"
+}

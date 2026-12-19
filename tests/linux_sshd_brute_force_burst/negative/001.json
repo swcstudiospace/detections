@@ -1,0 +1,12 @@
+[
+  {
+    "message": "Failed password for ove from 192.0.2.10 port 51002 ssh2",
+    "source_ip": "192.0.2.10",
+    "timestamp": "2026-12-13T02:00:00Z"
+  },
+  {
+    "message": "Accepted password for ove from 192.0.2.10 port 51002 ssh2",
+    "source_ip": "192.0.2.10",
+    "timestamp": "2026-12-13T02:01:00Z"
+  }
+]

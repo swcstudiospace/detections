@@ -1,0 +1,6 @@
+{
+  "action": "trade.execute",
+  "environment": "paper",
+  "amount_sol": 2.0,
+  "mint": "MINT4"
+}

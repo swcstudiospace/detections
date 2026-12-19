@@ -1,0 +1,5 @@
+{
+  "action": "protected_branch.destroy",
+  "repo": "swcstudiospace/.github",
+  "actor": "SomeRandmGuyy"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "anchor.submit",
+  "network": "devnet",
+  "payload_hash": "9f2c",
+  "actor": "substrate-ledger"
+}

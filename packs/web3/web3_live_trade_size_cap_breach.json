@@ -1,0 +1,46 @@
+{
+  "id": "d26ff302-6777-4265-9f8b-821df5717616",
+  "title": "Live Trade Exceeding the Desk Hard Size Cap",
+  "description": "Detects a live-environment trade.execute event above the desk's hard live budget cap of 0.05 SOL per trade. The cap is a standing owner guardrail (paper windows are exempt by environment, live is not); a breach means the sizing guardrail failed or was bypassed.",
+  "status": "test",
+  "level": "critical",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://solana.com/docs"
+  ],
+  "tags": [
+    "attack.impact",
+    "attack.t1565",
+    "web3.trading"
+  ],
+  "logsource": {
+    "product": "solana",
+    "service": "trading",
+    "telemetry": "PumpMuse desk trade events (trade.execute with environment + amount_sol fields, paper and live)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "trade.execute"
+      },
+      {
+        "field": "environment",
+        "op": "eq",
+        "value": "live"
+      },
+      {
+        "field": "amount_sol",
+        "op": "gt",
+        "value": 0.05
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

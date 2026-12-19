@@ -1,0 +1,6 @@
+{
+  "action": "anchor.verify",
+  "network": "testnet",
+  "payload_hash": "b771",
+  "actor": "substrate-ledger"
+}

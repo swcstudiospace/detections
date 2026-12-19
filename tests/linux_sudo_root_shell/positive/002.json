@@ -1,0 +1,6 @@
+{
+  "service": "sudo",
+  "user": "deploy",
+  "target_user": "root",
+  "command": "/usr/bin/zsh -i"
+}

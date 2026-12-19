@@ -1,0 +1,52 @@
+{
+  "bindings": [
+    {
+      "id": "8458d5c4-e09b-48d2-8e7c-0912550fd781",
+      "stem": "github_branch_protection_removed",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "9ddbaa7c-6a1f-49e6-95f1-4ad2e21a5b18",
+      "stem": "linux_sshd_brute_force_burst",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "4267e3de-8458-419b-bc78-6034b8fe3ae4",
+      "stem": "linux_sudo_root_shell",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "f868c15c-2f03-4c80-9194-47b3676801f4",
+      "stem": "stack_queue_claim_actor_mismatch",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "879f71a2-42cf-4cc1-aac8-203033b706aa",
+      "stem": "web3_anchor_network_mismatch",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "f2691589-e38f-4d6e-afdc-7b7b2040c71f",
+      "stem": "web3_wallet_transfer_burst",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "3a3bbc30-49fb-4d6c-9fbd-d08166352055",
+      "stem": "web3_unknown_program_invoke",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "d26ff302-6777-4265-9f8b-821df5717616",
+      "stem": "web3_live_trade_size_cap_breach",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    }
+  ]
+}

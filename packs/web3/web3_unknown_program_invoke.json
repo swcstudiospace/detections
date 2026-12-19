@@ -1,0 +1,45 @@
+{
+  "id": "3a3bbc30-49fb-4d6c-9fbd-d08166352055",
+  "title": "Contract Invocation of a Program Outside the Estate Allowlist",
+  "description": "Detects a contract.invoke event whose program_id is not one of the well-known Solana programs the stack legitimately calls (System Program, Token Program). An unknown program invocation from an estate wallet is the malicious-instruction / drainer-interaction shape.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://solana.com/docs"
+  ],
+  "tags": [
+    "attack.execution",
+    "attack.t1203",
+    "web3.contract"
+  ],
+  "logsource": {
+    "product": "solana",
+    "service": "wallet",
+    "telemetry": "Wallet contract-interaction events emitted when estate wallets build/sign transactions (program_id as invoked)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "contract.invoke"
+      },
+      {
+        "field": "program_id",
+        "op": "not_in",
+        "values": [
+          "11111111111111111111111111111111",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

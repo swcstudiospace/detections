@@ -1,0 +1,45 @@
+{
+  "id": "4267e3de-8458-419b-bc78-6034b8fe3ae4",
+  "title": "Sudo Invocation Spawning a Root Shell",
+  "description": "Detects sudo being used to spawn an interactive root shell (bash/sh as the target command) on the VPS, outside any package or service action. Legitimate estate automation runs named commands; an interactive root shell is the post-exploitation shape, not an operations pattern.",
+  "status": "test",
+  "level": "medium",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://attack.mitre.org/techniques/T1548/003/"
+  ],
+  "tags": [
+    "attack.privilege-escalation",
+    "attack.t1548.003"
+  ],
+  "logsource": {
+    "product": "linux",
+    "service": "sudo",
+    "telemetry": "VPS auth journal sudo events (command= field as exported by the journal pipeline)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "service",
+        "op": "eq",
+        "value": "sudo"
+      },
+      {
+        "field": "target_user",
+        "op": "eq",
+        "value": "root"
+      },
+      {
+        "field": "command",
+        "op": "regex",
+        "value": "(^|/)(bash|sh|zsh)(\\s|$)"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

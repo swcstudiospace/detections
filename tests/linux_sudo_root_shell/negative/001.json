@@ -1,0 +1,6 @@
+{
+  "service": "sudo",
+  "user": "ove",
+  "target_user": "root",
+  "command": "/usr/bin/systemctl restart ultrathink-web"
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "note",
+  "action": "queue.claim",
+  "actor": "agent-a",
+  "assignee": "agent-a",
+  "work_order": "wo-1044"
+}

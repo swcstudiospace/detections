@@ -1,0 +1,6 @@
+{
+  "action": "trade.execute",
+  "environment": "live",
+  "amount_sol": 0.05,
+  "mint": "MINT3"
+}

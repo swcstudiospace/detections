@@ -1,0 +1,43 @@
+name: Validate JSON query packs
+# Wave 5 (SPE-47681): CI trigger wiring for the JSON query packs.
+# Path-filtered on the pack surface, plus manual dispatch and a
+# repository_dispatch hook (`pack-validate`) so other estate automation
+# (e.g. the intel-intake flow) can request a re-validation without a PR.
+# This gate validates pack shape and fixture behaviour only; deployment
+# stays shadow-first via deploy/pack-bindings.json and detection PRs in
+# this repository are human-merge-only (see README, Merge law).
+on:
+  pull_request:
+    paths:
+      - "packs/**"
+      - "tests/**"
+      - "tools/pack_runner/**"
+      - "deploy/pack-bindings.json"
+      - ".github/workflows/pack-validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "packs/**"
+      - "tests/**"
+      - "tools/pack_runner/**"
+      - "deploy/pack-bindings.json"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [pack-validate]
+permissions:
+  contents: read
+jobs:
+  pack-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v6.2.0
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema for full schema validation
+        run: python -m pip install "jsonschema==4.23.0"
+      - name: Validate pack schema
+        run: python3 tools/pack_runner/pack_runner.py validate --root .
+      - name: Run two-direction fixtures
+        run: python3 tools/pack_runner/pack_runner.py run --root .

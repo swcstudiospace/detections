@@ -1,0 +1,44 @@
+{
+  "id": "f2691589-e38f-4d6e-afdc-7b7b2040c71f",
+  "title": "Wallet Transfer Burst From a Single Wallet",
+  "description": "Aggregates wallet.transfer events from the trading-desk / wallet telemetry: twenty or more transfers from one wallet inside five minutes. Normal desk behaviour is serial and size-capped; a burst of this shape is a drain, a runaway loop, or a compromised signer until proven otherwise.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://solana.com/docs"
+  ],
+  "tags": [
+    "attack.impact",
+    "attack.t1565",
+    "web3.wallet"
+  ],
+  "logsource": {
+    "product": "solana",
+    "service": "wallet",
+    "telemetry": "PumpMuse desk and wallet event streams (wallet.transfer events with wallet + timestamp fields)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "wallet.transfer"
+      }
+    ],
+    "aggregate": {
+      "group_by": [
+        "wallet"
+      ],
+      "window_seconds": 300,
+      "count_gte": 20,
+      "time_field": "timestamp"
+    }
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

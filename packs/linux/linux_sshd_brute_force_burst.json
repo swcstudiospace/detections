@@ -1,0 +1,43 @@
+{
+  "id": "9ddbaa7c-6a1f-49e6-95f1-4ad2e21a5b18",
+  "title": "SSH Brute-Force Burst Against the VPS",
+  "description": "Aggregates sshd 'Failed password' events from the VPS auth journal: five or more failures from one source IP inside ten minutes. The VPS is the estate's control plane (every connector rides it), so credential guessing against it is a first-class detection, not noise.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-13",
+  "references": [
+    "https://attack.mitre.org/techniques/T1110/001/"
+  ],
+  "tags": [
+    "attack.credential-access",
+    "attack.t1110.001"
+  ],
+  "logsource": {
+    "product": "linux",
+    "service": "sshd",
+    "telemetry": "VPS systemd journal / auth log exported events (same linux logsource family as the seed corpus)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "message",
+        "op": "contains",
+        "value": "Failed password"
+      }
+    ],
+    "aggregate": {
+      "group_by": [
+        "source_ip"
+      ],
+      "window_seconds": 600,
+      "count_gte": 5,
+      "time_field": "timestamp"
+    }
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}
