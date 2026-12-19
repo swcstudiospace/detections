@@ -1,0 +1,7 @@
+{
+  "kind": "note",
+  "action": "audit.dependency",
+  "package_name": "cross-spawn",
+  "package_version": "7.0.3",
+  "message": "audit.dependency"
+}

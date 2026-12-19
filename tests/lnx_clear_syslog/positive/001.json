@@ -1,0 +1,4 @@
+{
+  "message": "ove : TTY=pts/0 ; PWD=/root ; USER=root ; COMMAND=/bin/rm -f /var/log/syslog",
+  "host": "vps"
+}

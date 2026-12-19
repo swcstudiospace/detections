@@ -1,0 +1,4 @@
+{
+  "message": "(root) CMD (run-parts /etc/cron.hourly)",
+  "host": "vps"
+}

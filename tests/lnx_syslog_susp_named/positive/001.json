@@ -1,0 +1,4 @@
+{
+  "message": "named[733]: client 203.0.113.9#5353: zone example.com: denied AXFR from 203.0.113.9",
+  "host": "vps"
+}

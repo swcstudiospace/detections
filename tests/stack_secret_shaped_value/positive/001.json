@@ -1,0 +1,6 @@
+{
+  "kind": "note",
+  "action": "queue.claim",
+  "payload": "operator pasted config containing AKIAIOSFODNN7EXAMPLE for debugging",
+  "message": "note"
+}

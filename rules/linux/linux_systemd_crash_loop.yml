@@ -1,0 +1,21 @@
+title: Systemd Service in a Crash Loop
+id: c23f104e-e496-4e93-bb22-9f3adbe72e77
+status: test
+description: Detects systemd's own crash-loop verdict - a unit restarted so rapidly that systemd refuses further starts ('Start request repeated too quickly'). Seeded from the estate's log-flood incident, where four dead units crash-looped for weeks, filled the journal and masked real signal. One event of this shape means the loop already happened.
+references:
+    - https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-08
+tags:
+    - attack.impact
+    - attack.t1499
+logsource:
+    product: linux
+    service: systemd
+detection:
+    sel:
+        message|contains: 'Start request repeated too quickly'
+    condition: sel
+falsepositives:
+    - Deliberate rapid restart testing during incident response
+level: medium
