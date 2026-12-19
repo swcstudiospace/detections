@@ -23,7 +23,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@95c59cd595c73173da76d684f996e3092fea55db
     with:
       mode: deploy
   promote:
@@ -32,6 +32,6 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
+    uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@95c59cd595c73173da76d684f996e3092fea55db
     with:
       mode: promote-check

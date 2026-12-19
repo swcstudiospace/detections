@@ -13,6 +13,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: swcstudiospace/.github/.github/workflows/intel-intake.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
+    uses: swcstudiospace/.github/.github/workflows/intel-intake.yml@95c59cd595c73173da76d684f996e3092fea55db
     secrets:
       MUSE_AUTH_JSON: ${{ secrets.MUSE_AUTH_JSON }}
