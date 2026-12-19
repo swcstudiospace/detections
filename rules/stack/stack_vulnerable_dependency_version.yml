@@ -1,10 +1,11 @@
 title: Known-Vulnerable Dependency Version in a Stack Event
 id: 1204154a-0f86-4363-85b4-d089062a983c
 status: test
-description: Detects a stack event recording a dependency version from a known-vulnerable range - seeded from the cross-spawn incident (CVE class GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f, cross-spawn before 7.1.2), which sat in the estate's lockfiles as an accepted risk long after the fix was available. New vulnerable ranges are added as intel arrives.
+description: Detects a stack event recording a dependency version from a known-vulnerable range - seeded from the cross-spawn incident (GHSA-m6qr-m48x-3xhh, GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f, Windows argument and command injection, fixed in 7.1.2 on the 7.x line and 6.0.8 on 6.x, so affected is 6.0.0 to 6.0.7 and 7.0.0 to 7.1.1), which sat in the estate's lockfiles as an accepted risk long after the fix was available. New vulnerable ranges are added as intel arrives.
 references:
     - https://github.com/advisories/GHSA-m6qr-m48x-3xhh
     - https://github.com/advisories/GHSA-w3gc-668g-rf8f
+    - https://github.com/advisories/GHSA-ghv9-86vm-4v8m
 author: Spectrum Web Co (Omega Prime)
 date: 2026-12-08
 tags:
@@ -16,7 +17,8 @@ logsource:
 detection:
     sel_cross_spawn:
         package_name: 'cross-spawn'
-        package_version|re: '7\.0\.[0-6]'
+        # Anchored: the old unanchored 7\.0\.[0-6] matched 17.0.1 and missed 7.1.0, 7.1.1 and 6.x.
+        package_version|re: '^v?(6\.0\.[0-7]|7\.0\.[0-9]+|7\.1\.[01])$'
     condition: sel_cross_spawn
 falsepositives:
     - Events recorded by the audit tooling itself while verifying the fixed version is in place (those record the fixed version, not a vulnerable one)
