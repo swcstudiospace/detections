@@ -19,11 +19,19 @@ permissions:
 jobs:
   deploy:
     if: github.event_name == 'push' || inputs.mode == 'deploy'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     with:
       mode: deploy
   promote:
     if: github.event_name == 'schedule' || inputs.mode == 'promote-check'
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
     uses: swcstudiospace/.github/.github/workflows/detection-deploy.yml@97e7a0155837ac7f98e8dd9c866bb97e3616ab1a
     with:
       mode: promote-check
