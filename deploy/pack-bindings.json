@@ -47,6 +47,18 @@
       "stem": "web3_live_trade_size_cap_breach",
       "target": "vps-evaluator",
       "mode": "shadow"
+    },
+    {
+      "id": "1e6584c4-7e37-4281-ba35-de24b38272a4",
+      "stem": "stack_review_gate_failure_burst",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "a89f3d47-d08f-4d90-b909-a59b8a1a2f0f",
+      "stem": "stack_ci_failure_burst",
+      "target": "vps-evaluator",
+      "mode": "shadow"
     }
   ]
 }

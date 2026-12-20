@@ -1,0 +1,26 @@
+#!/bin/bash
+# Detections evaluator (DESIGN.md 12.4): pull the pack, evaluate the inbox in
+# shadow mode with BOTH evaluators, log the pack hash and the verdicts. Shadow
+# mode files nothing and pages nobody.
+#
+#   Sigma rules  -> org harness   pipeline.py evaluate      (deploy/bindings.json)
+#   JSON packs   -> pack runner   pack_runner.py evaluate   (deploy/pack-bindings.json)
+#
+# Both append to one verdicts file with the same verdict identity, so an event
+# is verdicted once per rule however often the inbox is re-read. Each evaluator
+# runs even if the other failed, so one failure never masks the other; the exit
+# code is non-zero if either failed.
+#
+# Install: cp ops/vps/detections-evaluator-run /usr/local/bin/ (see ops/vps/README.md).
+set -uo pipefail
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+cd /opt/detections
+git fetch -q origin
+git checkout -q main
+git pull -q --ff-only origin main || echo "::warning::git pull failed; evaluating the checked-out pack"
+STATE=/var/lib/detections-evaluator
+PY=/opt/detections-venv/bin/python
+rc=0
+$PY /opt/org-github/tools/detection-pipeline/pipeline.py evaluate /opt/detections "$STATE/events.jsonl" "$STATE/verdicts.jsonl" || rc=1
+$PY /opt/detections/tools/pack_runner/pack_runner.py evaluate --root /opt/detections --events "$STATE/events.jsonl" --verdicts "$STATE/verdicts.jsonl" || rc=1
+exit $rc

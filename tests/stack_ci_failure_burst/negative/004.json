@@ -1,0 +1,67 @@
+[
+  {
+    "timestamp": "2026-12-19T10:00:00Z",
+    "event_id": "actions:swcstudiospace/detections:47:1",
+    "source": "github_actions",
+    "host": "github",
+    "org": "swcstudiospace",
+    "repo": "detections",
+    "workflow": "Validate",
+    "conclusion": "success",
+    "branch": "feat/x",
+    "run_id": 47,
+    "message": "Validate success on swcstudiospace/detections@feat/x"
+  },
+  {
+    "timestamp": "2026-12-19T10:01:00Z",
+    "event_id": "actions:swcstudiospace/detections:48:1",
+    "source": "github_actions",
+    "host": "github",
+    "org": "swcstudiospace",
+    "repo": "detections",
+    "workflow": "Validate",
+    "conclusion": "success",
+    "branch": "feat/x",
+    "run_id": 48,
+    "message": "Validate success on swcstudiospace/detections@feat/x"
+  },
+  {
+    "timestamp": "2026-12-19T10:02:00Z",
+    "event_id": "actions:swcstudiospace/detections:49:1",
+    "source": "github_actions",
+    "host": "github",
+    "org": "swcstudiospace",
+    "repo": "detections",
+    "workflow": "Validate",
+    "conclusion": "success",
+    "branch": "feat/x",
+    "run_id": 49,
+    "message": "Validate success on swcstudiospace/detections@feat/x"
+  },
+  {
+    "timestamp": "2026-12-19T10:03:00Z",
+    "event_id": "actions:swcstudiospace/detections:50:1",
+    "source": "github_actions",
+    "host": "github",
+    "org": "swcstudiospace",
+    "repo": "detections",
+    "workflow": "Validate",
+    "conclusion": "success",
+    "branch": "feat/x",
+    "run_id": 50,
+    "message": "Validate success on swcstudiospace/detections@feat/x"
+  },
+  {
+    "timestamp": "2026-12-19T10:04:00Z",
+    "event_id": "actions:swcstudiospace/detections:51:1",
+    "source": "github_actions",
+    "host": "github",
+    "org": "swcstudiospace",
+    "repo": "detections",
+    "workflow": "Validate",
+    "conclusion": "success",
+    "branch": "feat/x",
+    "run_id": 51,
+    "message": "Validate success on swcstudiospace/detections@feat/x"
+  }
+]
