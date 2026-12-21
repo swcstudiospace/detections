@@ -11,7 +11,7 @@ permissions:
   pull-requests: write
 jobs:
   validate:
-    uses: swcstudiospace/.github/.github/workflows/detection-pipeline.yml@ca80542461d1b135a501fdfa41c3ef831169547b
+    uses: swcstudiospace/.github/.github/workflows/detection-pipeline.yml@34769871854fe4bd38a532cf6942e9ba430672b5
     with:
       corpus-ref: ${{ github.sha }}
       # The coverage-delta comment was never posted: the input defaulted to 0.

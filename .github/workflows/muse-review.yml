@@ -19,6 +19,28 @@
 # set, and the token gate is the reference's note-plus-fail-closed driver
 # (the driver adopts the PR author's enrolled token when no shared secret
 # exists, and exits 2 before any review when neither exists, REQ-MR-04).
+# Template law - caller-policy compliance deltas (do NOT revert on sync):
+# (1) Top-level permissions are exactly {contents: read}; checks/pull-requests
+#     reads are NOT at top level - the driver's write grants sit at job level
+#     under this read-only top level (ultrathink policy W-R2/W-R4).
+# (2) Job timeout-minutes is 120 (never 360).
+# (3) The job carries the same-repo fork-PR guard in its `if:`.
+# (4) Steps open with an actions/checkout (fetch-depth 0), then a
+#     host-facts step running scripts/ci_host_facts.sh, then Resolve, then
+#     the pinned-SHA checkout. The host-facts step is guarded by
+#     hashFiles('scripts/ci_host_facts.sh') != '' so caller repos without
+#     that script do not break.
+# (5) No pull-request code runs beside the write token and the model
+#     credentials before the driver decides to run it:
+#     - the opening checkout takes the base revision and keeps no
+#       credentials, so host-facts is the reviewed script, never the PR's;
+#     - Resolve refuses a fork PR named through workflow_dispatch (the
+#       job-level guard reads only the pull_request payload);
+#     - the driver starts with an empty Bun config and no env file, because
+#       its working directory is the PR tree and Bun would otherwise load
+#       that tree's bunfig.toml (`preload` is code execution) and .env.
+#     (4)'s guard and (5) are the deliberate deviations from agent-swarm's
+#     literal caller shape.
 name: Muse Review
 
 on:
@@ -45,20 +67,20 @@ on:
 
 permissions:
   contents: read
-  checks: read
-  pull-requests: read
 
 # A newer push to a pull request cancels its superseded run.
 concurrency:
   group: muse-review-${{ github.event.pull_request.number || inputs.pr_number }}
-  cancel-in-progress: true
+  # A run that pushes a fix must finish and post its verdict; cancelling it
+  # stops the verdict (owner decision H-A, 2026-12-16).
+  cancel-in-progress: false
 
 jobs:
   muse-review:
     name: Ultrathink Muse Review
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    timeout-minutes: 120
     # The driver's write grants, job-scoped: push fix-loop commits, post the
     # verdict check run, arm auto-merge. Everything else stays read/none.
     permissions:
@@ -68,10 +90,23 @@ jobs:
     env:
       # Pinned reviewer source: a 40-hex commit of swcstudiospace/ultrathink
       # whose src/ship/muse-ci.ts grades this repository. Never a branch.
-      REVIEWER_REF: "bb56c78633a01644139acb6a8936b4e8aa3afff9"
-      # Three-bot hierarchy driver (ultrathink PRs #499+#500, merged 2026-12-10,
-      # live-proven on PR #500): Muse > Qwen > OpenRouter on any failure.
+      REVIEWER_REF: "5a16401eabf643dbfbd4b7fa9008e67dd58b82b2"
+      # Five-bot hierarchy driver (ultrathink review-chain wiring, 2026-12-18):
+      # Muse > Claude > DeepSeek > Qwen > OpenRouter on any failure. Claude and
+      # DeepSeek call their APIs; a leg whose secret is absent skips cleanly.
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The base revision, not the default PR merge commit: the host-facts
+          # step below executes a script from this tree.
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Host facts
+        if: hashFiles('scripts/ci_host_facts.sh') != ''
+        run: scripts/ci_host_facts.sh
+
       - name: Resolve pull request
         id: pr
         env:
@@ -91,8 +126,7 @@ jobs:
           sha="${EVENT_SHA:-$INPUT_SHA}"
           author="${EVENT_AUTHOR:-$INPUT_AUTHOR}"
           if [ -z "$ref" ] || [ -z "$sha" ] || [ -z "$author" ]; then
-            # No checkout exists yet at this step, so gh cannot infer the repo
-            # from a git remote: name it explicitly (the runner always sets
+            # Name the repo explicitly (the runner always sets
             # GITHUB_REPOSITORY) or the call dies with "not a git repository"
             # on workflow_dispatch runs that rely on this fallback.
             if ! pr_tsv="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefName,headRefOid,author --jq '[.headRefName, .headRefOid, .author.login] | @tsv')"; then
@@ -108,10 +142,14 @@ jobs:
             echo "unresolved PR coordinates: number, ref, sha and author must all be non-empty" >&2
             exit 1
           fi
-          echo "number=$pr" >> "$GITHUB_OUTPUT"
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "author=$author" >> "$GITHUB_OUTPUT"
+          # A workflow_dispatch can name any PR number, a fork's included, and
+          # the job-level fork guard reads only the pull_request payload.
+          cross="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json isCrossRepository --jq .isCrossRepository)"
+          if [ "$cross" != "false" ]; then
+            echo "PR #$pr comes from a fork: it is not reviewed beside this job's secrets" >&2
+            exit 1
+          fi
+          { echo "number=$pr"; echo "ref=$ref"; echo "sha=$sha"; echo "author=$author"; } >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -130,7 +168,7 @@ jobs:
         with:
           python-version: "3.10"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.x"
 
@@ -218,10 +256,12 @@ jobs:
         working-directory: .muse-reviewer
         run: bun install --frozen-lockfile
 
-      # Fallback review bots (three-bot hierarchy: Muse > Qwen > OpenRouter;
-      # docs/three-bot-review.md). This template inlines its installs, as the
-      # Muse binary step above does; the same logic ships as the composites
-      # actions/install-qwen-cli, actions/install-omp-cli and actions/qwen-auth
+      # Fallback review bots (five-bot hierarchy: Muse > Claude > DeepSeek >
+      # Qwen > OpenRouter; docs/three-bot-review.md). Claude and DeepSeek are
+      # API-key providers called directly by the driver (no CLI install). This
+      # template inlines its installs, as the Muse binary step above does; the
+      # same logic ships as the composites actions/install-qwen-cli,
+      # actions/install-omp-cli and actions/qwen-auth
       # for org workflows that check out ./.org-ci. Nothing these steps write
       # lands in the workspace, so the exclude list above needs no additions.
       - name: Install Qwen CLI
@@ -328,16 +368,27 @@ jobs:
           # can land before the secrets do.
           MUSE_BOT_APP_ID: ${{ secrets.MUSE_BOT_APP_ID }}
           MUSE_BOT_PRIVATE_KEY: ${{ secrets.MUSE_BOT_PRIVATE_KEY }}
-          # Three-bot review hierarchy (swcstudiospace/.github
-          # docs/three-bot-review.md): Muse > Qwen > OpenRouter; any
-          # transport failure falls through, sticky per run. Inert until
-          # REVIEWER_REF points at a driver commit that reads these.
+          # Five-bot review hierarchy (swcstudiospace/.github
+          # docs/three-bot-review.md): Muse > Claude > DeepSeek > Qwen >
+          # OpenRouter; ordered fallback, sticky per run; gate lane advances
+          # on usage exhaustion only (docs/three-bot-activation.md). Active
+          # once REVIEWER_REF points at a driver commit that reads these.
           # QWEN_AUTH_JSON is consumed by its own install step above.
           ULTRATHINK_REVIEW_HIERARCHY: "on"
+          ULTRATHINK_CLAUDE_REVIEW_MODEL: ${{ vars.ULTRATHINK_CLAUDE_REVIEW_MODEL || 'claude-haiku-5-5' }}
+          ULTRATHINK_DEEPSEEK_REVIEW_MODEL: ${{ vars.ULTRATHINK_DEEPSEEK_REVIEW_MODEL || 'deepseek-v4-flash-vision-exp' }}
           ULTRATHINK_OPENROUTER_MODEL: ${{ vars.ULTRATHINK_OPENROUTER_MODEL || 'meta/muse-ember-1.1:free' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SUBSTRATE_URL: ${{ secrets.SUBSTRATE_URL }}
           SUBSTRATE_TOKEN: ${{ secrets.SUBSTRATE_TOKEN }}
           ULTRATHINK_CI_UPLIFT: "on"
           MUSE_PANEL_SECRET: ${{ secrets.MUSE_PANEL_SECRET }}
-        run: bun ./.muse-reviewer/src/ship/muse-ci.ts
+        run: |
+          set -euo pipefail
+          # cwd is the PR tree. Without these flags Bun loads that tree's
+          # bunfig.toml and .env files into this step (proven on Bun 1.4.0:
+          # a `preload` entry runs before the driver, with every secret above).
+          : > "$RUNNER_TEMP/bunfig.toml"
+          bun --config="$RUNNER_TEMP/bunfig.toml" --env-file=/dev/null ./.muse-reviewer/src/ship/muse-ci.ts
