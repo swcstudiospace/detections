@@ -1,0 +1,37 @@
+title: Docker Container Started With a Host Escape Option Through Sudo
+id: f1c95d08-3a7e-4b62-a4d7-69e0b2c8153f
+status: test
+description: Detects a sudo COMMAND line that starts or enters a Docker container with an option that hands it the host - privileged mode, the host PID namespace, a dangerous added capability, the Docker socket or the host root filesystem mounted inside, or AppArmor or seccomp switched off - and nsenter aimed at PID 1. Each of these turns access to a container into root on the host.
+references:
+    - https://attack.mitre.org/techniques/T1611/
+    - https://docs.docker.com/engine/security/#docker-daemon-attack-surface
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.privilege-escalation
+    - attack.t1611
+logsource:
+    product: linux
+    service: sudo
+detection:
+    sudo_command:
+        identifier: sudo
+        message|contains: 'COMMAND='
+    docker_verb:
+        message|re: '\bdocker\b.*\s(run|create|exec)\s'
+    escape_flag:
+        message|re:
+            - '\s--privileged(\s|=true|$)'
+            - '\s--pid[= ]host\b'
+            - '\s--cap-add[= ](ALL|SYS_ADMIN|SYS_PTRACE|SYS_MODULE)\b'
+            - '\s(-v|--volume|--mount)[= ]?[^ ]*/run/docker\.sock'
+            - '\s(-v|--volume)[= ]?/:/'
+            - '\s--mount[= ][^ ]*(source|src)=/,'
+            - '\s--security-opt[= ](apparmor|seccomp)[=:]unconfined\b'
+    nsenter_init:
+        message|re: '\bnsenter\b.*\s(-t|--target)[= ]?1\b'
+    condition: sudo_command and ((docker_verb and escape_flag) or nsenter_init)
+falsepositives:
+    - Tools that legitimately mount the Docker socket (Traefik, Portainer, Watchtower, CI runners)
+    - Administrators debugging the host from a privileged toolbox container
+level: high

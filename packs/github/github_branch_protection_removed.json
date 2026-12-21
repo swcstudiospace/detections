@@ -1,7 +1,7 @@
 {
   "id": "8458d5c4-e09b-48d2-8e7c-0912550fd781",
-  "title": "GitHub Branch Protection Removed or Destroyed",
-  "description": "Detects removal of branch protection in the org GitHub audit log (protected_branch.destroy / branch protection rule deletion). Branch protection is the estate's merge-gate enforcement surface; removing it silently disables the 5/5 + green-CI law for a repository.",
+  "title": "GitHub Branch Protection or Ruleset Removed or Weakened (Audit Log)",
+  "description": "Detects removal or weakening of branch protection in the org GitHub audit log: a protected branch or ruleset destroyed, a ruleset updated, a protected branch's admin enforcement, required approving review count, review enforcement, status-check enforcement or force-push setting changed, or a policy override. The audit action names carry no before and after values, so a tightening change fires as well. Branch protection is the estate's merge-gate enforcement surface; removing or relaxing it silently disables the 5/5 + green-CI law for a repository. The webhook-fed equivalents are github_webhook_branch_protection_removed and github_webhook_branch_protection_weakened.",
   "status": "test",
   "level": "high",
   "author": "Spectrum Web Co (Omega Prime)",
@@ -27,7 +27,15 @@
         "values": [
           "protected_branch.destroy",
           "protected_branch.branch_protection_rule_deleted",
-          "repo.branch_protection_rule_deleted"
+          "repo.branch_protection_rule_deleted",
+          "repository_ruleset.destroy",
+          "repository_ruleset.update",
+          "protected_branch.update_admin_enforced",
+          "protected_branch.update_required_approving_review_count",
+          "protected_branch.update_pull_request_reviews_enforcement_level",
+          "protected_branch.update_required_status_checks_enforcement_level",
+          "protected_branch.update_allow_force_pushes_enforcement_level",
+          "protected_branch.policy_override"
         ]
       }
     ]

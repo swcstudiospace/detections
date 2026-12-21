@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T02:56:31Z",
+  "event_id": "github:b5d3f012-bda1-11ef-a7c9-4e0a2d6b8f93",
+  "source": "github_webhook",
+  "event": "repository",
+  "action": "publicized",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/substrate",
+  "actor": "dev-jsmith",
+  "repository.full_name": "swcstudiospace/substrate",
+  "repository.private": false,
+  "repository.visibility": "public",
+  "sender.login": "dev-jsmith"
+}

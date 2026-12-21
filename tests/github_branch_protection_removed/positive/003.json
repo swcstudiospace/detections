@@ -1,0 +1,5 @@
+{
+  "action": "repository_ruleset.destroy",
+  "repo": "swcstudiospace/.github",
+  "actor": "SomeRandmGuyy"
+}

@@ -1,7 +1,7 @@
 {
   "id": "4267e3de-8458-419b-bc78-6034b8fe3ae4",
   "title": "Sudo Invocation Spawning a Root Shell",
-  "description": "Detects sudo being used to spawn an interactive root shell (bash/sh as the target command) on the VPS, outside any package or service action. Legitimate estate automation runs named commands; an interactive root shell is the post-exploitation shape, not an operations pattern.",
+  "description": "Detects sudo being used to start a root shell on the VPS: a journald sudo line with USER=root whose COMMAND= is a shell binary or su (what sudo -i, sudo -s, sudo su - and sudo bash log). Legitimate estate automation runs named commands; a root shell is the post-exploitation shape, not an operations pattern. Commands typed inside that shell are not logged by sudo and are not seen here.",
   "status": "test",
   "level": "medium",
   "author": "Spectrum Web Co (Omega Prime)",
@@ -16,25 +16,25 @@
   "logsource": {
     "product": "linux",
     "service": "sudo",
-    "telemetry": "VPS auth journal sudo events (command= field as exported by the journal pipeline)"
+    "telemetry": "VPS journald sudo events written by tools/detection-pipeline/producers/journal_producer.py in swcstudiospace/.github (docs/dac/event-schema.md): identifier sudo, message carrying the sudo log line with its USER= and COMMAND= fields."
   },
   "query": {
     "match": "all",
     "clauses": [
       {
-        "field": "service",
+        "field": "identifier",
         "op": "eq",
         "value": "sudo"
       },
       {
-        "field": "target_user",
-        "op": "eq",
-        "value": "root"
+        "field": "message",
+        "op": "contains",
+        "value": "USER=root ;"
       },
       {
-        "field": "command",
+        "field": "message",
         "op": "regex",
-        "value": "(^|/)(bash|sh|zsh)(\\s|$)"
+        "value": "COMMAND=(/usr)?(/local)?/s?bin/((ba|da|z|k|fi)?sh|su)(\\s|$)"
       }
     ]
   },

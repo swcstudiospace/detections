@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:53:21Z",
+  "event_id": "journal:1a2f30e5b9c27d4a80f61b3c",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-14.scope",
+  "pid": 7712,
+  "message": "sudo[7712]:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker run --rm -it --privileged --pid=host -v /:/host alpine chroot /host sh",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T04:20:02Z",
+  "event_id": "journal:1a340b52e8d1f6a3c79024be",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd",
+  "unit": "ssh.service",
+  "pid": 48377,
+  "message": "sshd[48377]: Accepted publickey for deploy from 100.128.0.9 port 44810 ssh2: ED25519 SHA256:Qm8t2LxV4nR7bYc1Kd9Fe3HsWu6JoPa0ZiGg5TyXlNw",
+  "uid": 0,
+  "comm": "sshd",
+  "transport": "syslog",
+  "source_ip": "100.128.0.9"
+}

@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-19T03:14:09Z",
+  "event_id": "actions:12899315530:1",
+  "source": "github_actions",
+  "host": "github",
+  "org": "swcstudiospace",
+  "repo": "detections",
+  "workflow": ".github/workflows/discussion.yaml",
+  "conclusion": "failure",
+  "branch": "main",
+  "head_sha": "4c7d1e9a0b3f5a6c8d2e1f0a9b8c7d6e5f4a3b2c",
+  "trigger": "discussion",
+  "run_id": 12899315530,
+  "run_url": "https://github.com/swcstudiospace/detections/actions/runs/12899315530",
+  "message": ".github/workflows/discussion.yaml failure on detections@main"
+}

@@ -1,6 +1,9 @@
 {
-  "service": "sudo",
-  "user": "ove",
-  "target_user": "postgres",
-  "command": "/usr/bin/psql substrate"
+  "timestamp": "2026-12-19T08:05:40Z",
+  "event_id": "journal:2e8d4f6a1c3b5079d2e4f6a8",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 7812,
+  "message": "sudo[7812]:      ove : TTY=pts/2 ; PWD=/home/ove ; USER=postgres ; COMMAND=/bin/bash"
 }

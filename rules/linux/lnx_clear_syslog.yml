@@ -1,15 +1,21 @@
 title: Commands to Clear or Remove the Syslog - Builtin
 id: e09eb557-96d2-4de9-ba2d-30f712a5afd3
 status: test
-description: Detects specific commands commonly used to remove or empty the syslog
+description: Detects specific commands commonly used to remove or empty the syslog, and commands and kernel audit records that destroy or switch off the host's other evidence stores - vacuuming or deleting the systemd journal, removing auth.log, kern.log, wtmp, btmp, lastlog or the audit log, disabling the audit system or deleting its rules
 references:
     - https://www.virustotal.com/gui/file/fc614fb4bda24ae8ca2c44e812d12c0fab6dd7a097472a35dd12ded053ab8474
+    - https://attack.mitre.org/techniques/T1685/006/
+    - https://attack.mitre.org/techniques/T1685/004/
 author: Max Altgelt (Nextron Systems)
 date: 2021-09-10
-modified: 2022-11-26
+modified: 2026-12-20
 tags:
     - attack.impact
+    - attack.stealth
     - attack.t1565.001
+    - attack.t1070
+    - attack.t1685.006
+    - attack.t1685.004
 logsource:
     product: linux
 detection:
@@ -23,7 +29,23 @@ detection:
         - ' > /var/log/syslog'
     falsepositives:
         - '/syslog.'
-    condition: selection and not falsepositives
+    # Local addition (Spectrum Web Co, 2026-12-20): this host's evidence store is the journal and
+    # the audit system, not /var/log/syslog. Reading a log path (du, ls, journalctl -u) is not a match.
+    selection_journal:
+        message|re:
+            - '\bjournalctl\b.*\s--vacuum-(time|size|files)\b'
+            - '\b(rm|shred|truncate|unlink)\s.*/var/log/(journal|audit)\b'
+            - '\b(rm|shred|truncate|unlink|mv)\s.*/var/log/(auth\.log|kern\.log|wtmp|btmp|lastlog)(\s|$)'
+            - '>\s?/var/log/(auth\.log|kern\.log|wtmp|btmp|lastlog)(\s|$)'
+    # The last two are kernel audit CONFIG_CHANGE (type=1305) records.
+    selection_audit:
+        message|re:
+            - '\bauditctl\s(.*\s)?(-e\s?0|-D|-d)(\s|$)'
+            - '\baudit_enabled=0 old=1\b'
+            - '\bop=remove_rule\b'
+    condition: (selection and not falsepositives) or selection_journal or selection_audit
 falsepositives:
     - Log rotation
+    - An administrator vacuuming the journal to free disk space
+    - auditd reloading its rule set (augenrules deletes every rule before it loads the new set)
 level: high

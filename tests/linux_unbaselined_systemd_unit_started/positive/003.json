@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:51:40Z",
+  "event_id": "journal:1a2e1f6c80d3a57e94b1c2f8",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Starting ssh.service.d-helper.service...",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

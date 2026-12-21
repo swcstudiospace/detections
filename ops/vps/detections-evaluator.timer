@@ -1,0 +1,11 @@
+# Repository copy of /etc/systemd/system/detections-evaluator.timer
+# (ops/vps/README.md). A failed run still re-arms the timer.
+[Unit]
+Description=Hourly Detection-as-Code evaluator run
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

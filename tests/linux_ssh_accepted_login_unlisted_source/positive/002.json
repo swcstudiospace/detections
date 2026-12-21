@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T04:12:36Z",
+  "event_id": "journal:1a33e7a09c4b2d6f815e37c1",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd-session",
+  "unit": "ssh.service",
+  "pid": 5120,
+  "message": "sshd-session[5120]: Accepted password for deploy from 198.51.100.23 port 51514 ssh2",
+  "uid": 0,
+  "comm": "sshd-session",
+  "transport": "syslog",
+  "source_ip": "198.51.100.23"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "5b1e7c92-3d4a-4f68-9a17-c2e08d6f4b31",
+  "title": "Workflow Run Under a Name Outside the Estate Baseline",
+  "description": "A completed GitHub Actions run whose workflow name is not one of the workflows the polled repositories carry. A workflow file added on any branch runs under a new name (or under its file path when it has no name), which is the shape of a secret-dumping on-push workflow. The allowlist is the name of every directly triggered workflow in swcstudiospace/.github and swcstudiospace/detections plus Dependabot's dynamic workflow; it is not scoped per repository. A change that adds or renames a workflow must add the name here in the same pull request. A run that reuses an allowlisted name is not seen by this pack; github_workflow_file_pushed covers the file change itself.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://github.com/swcstudiospace/.github/blob/main/docs/dac/event-schema.md",
+    "https://attack.mitre.org/techniques/T1195/002/"
+  ],
+  "tags": [
+    "attack.initial-access",
+    "attack.t1195.002"
+  ],
+  "logsource": {
+    "product": "stack",
+    "service": "actions",
+    "telemetry": "GitHub Actions completed-run events written by tools/detection-pipeline/producers/actions_producer.py in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the producer unit is installed on the VPS (docs/dac/vps-install.md)."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_actions"
+      },
+      {
+        "field": "workflow",
+        "op": "not_in",
+        "values": [
+          "Muse Review",
+          "Validate",
+          "Provider-select tests",
+          "Red Team CI/CD",
+          "Code scans (report-only)",
+          "Dependabot Updates",
+          "Detection author",
+          "Deploy & drift (Detection Deploy)",
+          "Intel intake",
+          "Validate JSON query packs",
+          "Weekly detection tune",
+          "Validate detection pack"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

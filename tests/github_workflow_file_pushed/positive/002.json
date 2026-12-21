@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-19T03:11:48Z",
+  "event_id": "github:40c2e7a4-bd9e-11ef-93b1-7d2a4c6e8f01",
+  "source": "github_webhook",
+  "event": "push",
+  "action": "",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "ref": "refs/heads/chore/deps",
+  "forced": true,
+  "repository.full_name": "swcstudiospace/.github",
+  "repository.default_branch": "main",
+  "pusher.name": "dev-jsmith",
+  "sender.login": "dev-jsmith",
+  "changed_paths": "actions/provider-select/action.yml\nREADME.md"
+}

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T09:24:51Z",
+  "event_id": "github:7c6f2e5c-bd9f-11ef-925e-2e4a6c8f0ab9",
+  "source": "github_webhook",
+  "event": "repository",
+  "action": "deleted",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/scratch",
+  "actor": "SomeRandmGuyy",
+  "repository.full_name": "swcstudiospace/scratch",
+  "repository.private": true,
+  "repository.visibility": "private",
+  "sender.login": "SomeRandmGuyy"
+}

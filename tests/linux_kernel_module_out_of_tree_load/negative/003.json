@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T09:31:54Z",
+  "event_id": "journal:1a4f12c80e6d3a95b7f04c2d",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-21.scope",
+  "pid": 62044,
+  "message": "sudo[62044]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/grep -c loading out-of-tree module taints kernel /var/log/kern.log",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

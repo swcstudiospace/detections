@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T08:06:02Z",
+  "event_id": "journal:9f1a3c5e7b2d4068f1a3c5e7",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 7830,
+  "message": "sudo[7830]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub"
+}

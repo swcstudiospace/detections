@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:50:13Z",
+  "event_id": "journal:1a2e02a7c4f95d1b8e306d7a",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Started dbus-update.service - System Update Helper.",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "784b3c1f-d9a0-4e56-b28f-5c07e6a3914d",
+  "title": "Secret Scanning Push Protection Disabled on a Repository",
+  "description": "A repository's code-security settings changed and secret scanning push protection is disabled afterwards, as delivered by the org webhook. This is the webhook-shaped equivalent of the Sigma rule github_push_protection_disabled, whose audit-log source has no feed. Push protection is what blocks a credential at push time; turning it off lets one land. The condition reads the repository's state after the change, so any later code-security change on a repository where push protection is already off fires again, and disabling secret scanning itself fires both this pack and github_webhook_secret_scanning_disabled.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#security_and_analysis",
+    "https://attack.mitre.org/techniques/T1562/001/"
+  ],
+  "tags": [
+    "attack.defense-evasion",
+    "attack.t1562.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the security_and_analysis event; the status fields are payload leaves at depth four."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "security_and_analysis"
+      },
+      {
+        "field": "repository.security_and_analysis.secret_scanning_push_protection.status",
+        "op": "eq",
+        "value": "disabled"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

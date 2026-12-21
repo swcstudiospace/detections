@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-19T03:05:52Z",
+  "event_id": "github:e17b4c6a-bda3-11ef-9b28-4d6f8a0c2e35",
+  "source": "github_webhook",
+  "event": "organization",
+  "action": "member_invited",
+  "org": "swcstudiospace",
+  "repo": "",
+  "actor": "dev-jsmith",
+  "invitation.login": "helper-4472",
+  "invitation.role": "admin",
+  "invitation.inviter.login": "dev-jsmith",
+  "organization.login": "swcstudiospace",
+  "sender.login": "dev-jsmith"
+}

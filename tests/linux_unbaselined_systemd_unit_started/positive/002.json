@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:50:14Z",
+  "event_id": "journal:1a2e03d15b8e60c4f7a29b3e",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Started sys-update.timer - Periodic System Update.",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

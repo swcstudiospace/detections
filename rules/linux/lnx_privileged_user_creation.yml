@@ -1,19 +1,21 @@
 title: Privileged User Has Been Created
 id: 0ac15ec3-d24f-4246-aa2a-3077bb1cf90e
 status: test
-description: Detects the addition of a new user to a privileged group such as "root" or "sudo"
+description: Detects the addition of a new user to a privileged group such as "root" or "sudo", and the addition of an existing user to a privileged or root-equivalent group ("sudo", "root", "wheel", "adm", "docker", "lxd") with usermod or gpasswd
 references:
     - https://digital.nhs.uk/cyber-alerts/2018/cc-2825
     - https://linux.die.net/man/8/useradd
     - https://github.com/redcanaryco/atomic-red-team/blob/25acadc0b43a07125a8a5b599b28bbc1a91ffb06/atomics/T1136.001/T1136.001.md#atomic-test-5---create-a-new-user-in-linux-with-root-uid-and-gid
+    - https://attack.mitre.org/techniques/T1098/007/
 author: Pawel Mazur
 date: 2022-12-21
-modified: 2025-01-21
+modified: 2026-12-20
 tags:
     - attack.privilege-escalation
     - attack.persistence
     - attack.t1136.001
     - attack.t1098
+    - attack.t1098.007
 logsource:
     product: linux
     definition: '/var/log/secure on REHL systems or /var/log/auth.log on debian like Systems needs to be collected in order for this detection to work'
@@ -30,7 +32,16 @@ detection:
         - 'UID=0,' # root UID
         - 'GID=10,' # wheel group
         - 'GID=27,' # sudo group
-    condition: all of selection_*
+    # Local addition (Spectrum Web Co, 2026-12-20): an existing account joining a privileged group
+    # carries no 'new user' text. The group name is quoted by usermod, so '.' stands for the quote.
+    #   usermod[4120]: add 'bob' to group 'docker'
+    #   usermod[4120]: add 'bob' to shadow group 'docker'
+    #   gpasswd[4188]: user bob added by root to group sudo
+    group_add_usermod:
+        message|re: '^usermod(\[[0-9]+\])?: add [^ ]+ to (shadow )?group .(sudo|root|wheel|adm|docker|lxd).$'
+    group_add_gpasswd:
+        message|re: '^gpasswd(\[[0-9]+\])?: user [^ ]+ added by [^ ]+ to group (sudo|root|wheel|adm|docker|lxd)$'
+    condition: all of selection_* or 1 of group_add_*
 falsepositives:
     - Administrative activity
 level: high

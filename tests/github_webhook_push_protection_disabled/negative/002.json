@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-19T10:17:42Z",
+  "event_id": "github:0b6e8f90-bda5-11ef-b047-8a0b1c2d3e7b",
+  "source": "github_webhook",
+  "event": "repository",
+  "action": "edited",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/scratch",
+  "actor": "SomeRandmGuyy",
+  "changes.description.from": "old",
+  "repository.full_name": "swcstudiospace/scratch",
+  "repository.private": true,
+  "repository.security_and_analysis.secret_scanning.status": "enabled",
+  "repository.security_and_analysis.secret_scanning_push_protection.status": "disabled",
+  "sender.login": "SomeRandmGuyy"
+}

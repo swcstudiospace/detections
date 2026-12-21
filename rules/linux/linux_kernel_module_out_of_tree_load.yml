@@ -1,0 +1,31 @@
+title: Out-of-Tree or Unsigned Kernel Module Loaded
+id: 5a08e7c3-b26d-49f1-8e34-d7f91a4c60b8
+status: test
+description: Detects the kernel's own taint verdict when a module that is out of tree, unsigned or carries a non-GPL licence is loaded - the load path of loadable-kernel-module rootkits such as Diamorphine and Reptile. The kernel prints each taint line once per boot, so a host that already loads a legitimate out-of-tree module hides a later one from this rule.
+references:
+    - https://attack.mitre.org/techniques/T1547/006/
+    - https://docs.kernel.org/admin-guide/tainted-kernels.html
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1547.006
+logsource:
+    product: linux
+    service: kernel
+detection:
+    kernel_line:
+        identifier: kernel
+    taint_out_of_tree_or_unsigned:
+        message|contains:
+            - 'loading out-of-tree module taints kernel'
+            - 'module verification failed: signature and/or required key missing'
+    taint_license:
+        message|contains|all:
+            - 'module license '
+            - ' taints kernel'
+    condition: kernel_line and 1 of taint_*
+falsepositives:
+    - DKMS modules (zfs, nvidia, virtualbox) loading after a boot or a kernel upgrade
+level: high

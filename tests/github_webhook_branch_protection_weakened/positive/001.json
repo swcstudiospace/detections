@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-19T02:52:17Z",
+  "event_id": "github:7c2e9a10-bd9f-11ef-b3d5-2f8a6c1e0d77",
+  "source": "github_webhook",
+  "event": "repository_ruleset",
+  "action": "edited",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "repository_ruleset.id": 4410233,
+  "repository_ruleset.name": "main-merge-gate",
+  "repository_ruleset.target": "branch",
+  "repository_ruleset.enforcement": "disabled",
+  "changes.enforcement.from": "active",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "dev-jsmith"
+}

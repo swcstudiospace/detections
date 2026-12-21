@@ -1,26 +1,97 @@
 #!/bin/bash
-# Detections evaluator (DESIGN.md 12.4): pull the pack, evaluate the inbox in
-# shadow mode with BOTH evaluators, log the pack hash and the verdicts. Shadow
-# mode files nothing and pages nobody.
+# Detections evaluator (DESIGN.md 12.4): bring /opt/detections to origin/main,
+# then evaluate the inbox in shadow mode with BOTH evaluators. Shadow mode files
+# nothing and pages nobody.
 #
 #   Sigma rules  -> org harness   pipeline.py evaluate      (deploy/bindings.json)
 #   JSON packs   -> pack runner   pack_runner.py evaluate   (deploy/pack-bindings.json)
 #
-# Both append to one verdicts file with the same verdict identity, so an event
-# is verdicted once per rule however often the inbox is re-read. Each evaluator
-# runs even if the other failed, so one failure never masks the other; the exit
-# code is non-zero if either failed.
+# The pack runner is executed from the checkout, so what is evaluated must be a
+# commit on origin/main of the expected remote and nothing else:
+#   - origin is not the expected URL, HEAD is not on origin/main, or the working
+#     tree differs from HEAD: nothing is evaluated, exit 1.
+#   - the fetch fails or origin/main is not a fast-forward: the last good
+#     checkout is still evaluated, so detection does not stop, and the exit is 1.
+# Only fully qualified, constant refs are used; no ref name comes from data.
 #
-# Install: cp ops/vps/detections-evaluator-run /usr/local/bin/ (see ops/vps/README.md).
-set -uo pipefail
+# Both evaluators append to one verdicts file with the same verdict identity, so
+# an event is verdicted once per rule however often the inbox is re-read. Each
+# evaluator runs even if the other failed; the exit code is non-zero if either
+# failed. The journal carries the commit evaluated (commit=) and the harness's
+# pack hash line (pack_hash=).
+#
+# Runs as the unprivileged user of detections-evaluator.service, never by hand as
+# root. Install: ops/vps/README.md.
+set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-cd /opt/detections
-git fetch -q origin
-git checkout -q main
-git pull -q --ff-only origin main || echo "::warning::git pull failed; evaluating the checked-out pack"
-STATE=/var/lib/detections-evaluator
-PY=/opt/detections-venv/bin/python
+export GIT_TERMINAL_PROMPT=0
+# The evaluators must not write __pycache__ into the checkout: an untracked file
+# there makes the next run refuse to evaluate.
+export PYTHONDONTWRITEBYTECODE=1
+
+readonly REPO=/opt/detections
+readonly EXPECTED_ORIGIN=https://github.com/swcstudiospace/detections.git
+readonly REMOTE_BRANCH=refs/heads/main
+readonly TRACKING_REF=refs/remotes/origin/main
+readonly STATE=/var/lib/detections-evaluator
+readonly PY=/opt/detections-venv/bin/python
+readonly HARNESS=/opt/org-github/tools/detection-pipeline/pipeline.py
+readonly PACK_RUNNER="${REPO}/tools/pack_runner/pack_runner.py"
+
+trap 'echo "::error::detections-evaluator-run: command failed at line ${LINENO}; aborting" >&2' ERR
+
+refuse() {
+  echo "::error::$1; refusing to evaluate" >&2
+  exit 1
+}
+
 rc=0
-$PY /opt/org-github/tools/detection-pipeline/pipeline.py evaluate /opt/detections "$STATE/events.jsonl" "$STATE/verdicts.jsonl" || rc=1
-$PY /opt/detections/tools/pack_runner/pack_runner.py evaluate --root /opt/detections --events "$STATE/events.jsonl" --verdicts "$STATE/verdicts.jsonl" || rc=1
-exit $rc
+
+run_evaluator() {
+  local name="$1" status=0
+  shift
+  "$@" || status=$?
+  if (( status != 0 )); then
+    echo "::error::${name} exited ${status}" >&2
+    rc=1
+  fi
+}
+
+cd "$REPO"
+
+origin_url="$(git remote get-url origin)"
+[[ "$origin_url" == "$EXPECTED_ORIGIN" ]] || refuse "origin is '${origin_url}', expected '${EXPECTED_ORIGIN}'"
+
+# No '+': the tracking ref only ever fast-forwards, so a rewritten main is a
+# failed fetch, not a silent switch to different history. --refmap= keeps the
+# checkout's configured (forcing) refspec out of it.
+if ! git fetch --quiet --no-tags --refmap= origin "${REMOTE_BRANCH}:${TRACKING_REF}"; then
+  echo "::error::fetch of ${REMOTE_BRANCH} failed or is not a fast-forward of ${TRACKING_REF}; evaluating the last good checkout" >&2
+  rc=1
+fi
+
+git merge-base --is-ancestor HEAD "$TRACKING_REF" \
+  || refuse "checked-out commit $(git rev-parse HEAD) is not on origin/main"
+
+if ! git merge --quiet --ff-only "$TRACKING_REF"; then
+  echo "::error::fast-forward to ${TRACKING_REF} failed; evaluating the last good checkout" >&2
+  rc=1
+fi
+
+changed_paths="$(git status --porcelain | wc -l)"
+(( changed_paths == 0 )) \
+  || refuse "working tree has ${changed_paths} path(s) that differ from the checked-out commit (git -C ${REPO} status)"
+
+commit="$(git rev-parse HEAD)"
+origin_main="$(git rev-parse "$TRACKING_REF")"
+echo "commit=${commit} origin_main=${origin_main}"
+
+run_evaluator "sigma harness" \
+  "$PY" "$HARNESS" evaluate "$REPO" "${STATE}/events.jsonl" "${STATE}/verdicts.jsonl"
+run_evaluator "pack runner" \
+  "$PY" "$PACK_RUNNER" evaluate --root "$REPO" --events "${STATE}/events.jsonl" --verdicts "${STATE}/verdicts.jsonl"
+
+if (( rc != 0 )); then
+  echo "::error::run failed; commit evaluated: ${commit}" >&2
+fi
+exit "$rc"

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T02:46:02Z",
+  "event_id": "journal:c41e9d7a2b5f8063e1a7d4c9",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 851,
+  "message": "sudo[851]: www-data : TTY=unknown ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/su -"
+}

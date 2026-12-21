@@ -95,6 +95,54 @@
         "sqlite"
       ],
       "id": "1204154a-0f86-4363-85b4-d089062a983c"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "7d3e9b52-4c1a-4f86-9a2d-e15c08b6f347"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "b84f20c6-97e3-4d15-8f6a-3c2e71d9a05b"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "2e6a41f9-d5b8-4c73-b190-8a47f3e65c12"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "f1c95d08-3a7e-4b62-a4d7-69e0b2c8153f"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "5a08e7c3-b26d-49f1-8e34-d7f91a4c60b8"
+    },
+    {
+      "target": "vps-evaluator",
+      "mode": "shadow",
+      "backends": [
+        "sqlite"
+      ],
+      "id": "c36d7a1e-08f4-4e9b-9c5f-21b8e4d0a796"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:41:08Z",
+  "event_id": "journal:1a2b3e94c1d07f5a6b83e2d0",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Started user@1000.service - User Manager for UID 1000.",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

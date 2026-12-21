@@ -1,0 +1,46 @@
+{
+  "id": "e7402a6d-91c8-4b3f-8d25-6fa1037be9c4",
+  "title": "Push Changing a Workflow or Action Definition",
+  "description": "A push whose added, modified or removed paths include a file under .github/workflows/ or .github/actions/ at the repository root, or any action.yml / action.yaml. Workflow and composite-action files decide what runs with the repository's secrets, and the org .github repository's reusable workflows run in every caller. Reviewed merges that touch workflows and Dependabot action-version bumps fire as well; the pack fires on every ref, because the runner cannot compare the pushed ref with the repository's default branch.",
+  "status": "test",
+  "level": "medium",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#push",
+    "https://attack.mitre.org/techniques/T1195/002/"
+  ],
+  "tags": [
+    "attack.initial-access",
+    "attack.t1195.002"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the push event; changed_paths is the newline-joined list of added, modified and removed paths."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "push"
+      },
+      {
+        "field": "changed_paths",
+        "op": "regex",
+        "value": "(?m)(^\\.github/(workflows|actions)/|(^|/)action\\.ya?ml$)"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

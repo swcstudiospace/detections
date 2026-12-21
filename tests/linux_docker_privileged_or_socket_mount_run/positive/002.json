@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:54:09Z",
+  "event_id": "journal:1a2f4b82d6a03f7c5e19d4a6",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-14.scope",
+  "pid": 7731,
+  "message": "sudo[7731]:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/docker run -d --name agent -v /var/run/docker.sock:/var/run/docker.sock alpine:3.20 sleep infinity",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

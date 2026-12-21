@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:05:10Z",
+  "event_id": "journal:1a3040b6d8f07a2c9e51f3d4",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.",
+  "transport": "kernel"
+}

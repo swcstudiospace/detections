@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-19T02:57:30Z",
+  "event_id": "github:7b3d0a14-bd9f-11ef-b03a-8a0c2e4f6175",
+  "source": "github_webhook",
+  "event": "branch_protection_configuration",
+  "action": "disabled",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "dev-jsmith"
+}

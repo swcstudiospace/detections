@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:58:31Z",
+  "event_id": "journal:1a2f61c9d30b7e48a5f6c01d",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: dbus-update.service: Deactivated successfully.",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

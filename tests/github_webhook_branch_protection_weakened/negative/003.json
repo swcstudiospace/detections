@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-19T09:36:08Z",
+  "event_id": "github:7e72f73a-bd9f-11ef-8803-c9f4e6a81a64",
+  "source": "github_webhook",
+  "event": "repository_ruleset",
+  "action": "edited",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/detections",
+  "actor": "SomeRandmGuyy",
+  "repository_ruleset.id": 4410290,
+  "repository_ruleset.name": "release-tags",
+  "repository_ruleset.target": "tag",
+  "repository_ruleset.enforcement": "active",
+  "changes.enforcement.from": "evaluate",
+  "repository.full_name": "swcstudiospace/detections",
+  "sender.login": "SomeRandmGuyy"
+}

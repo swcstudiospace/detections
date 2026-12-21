@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-19T03:18:12Z",
+  "event_id": "github:42508c1a-bd9e-11ef-b6d4-9c3e5a7b1d66",
+  "source": "github_webhook",
+  "event": "push",
+  "action": "",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/detections",
+  "actor": "dev-jsmith",
+  "ref": "refs/heads/feat/docs",
+  "forced": false,
+  "repository.full_name": "swcstudiospace/detections",
+  "repository.default_branch": "main",
+  "pusher.name": "dev-jsmith",
+  "sender.login": "dev-jsmith",
+  "changed_paths": "tools/reaction.yml\ndocs/.github/workflows/example.yml\ndocs/action.yml.md"
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:02:48Z",
+  "event_id": "journal:1a3011c4e7a92f5d06b38e1a",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: diamorphine: loading out-of-tree module taints kernel.",
+  "transport": "kernel"
+}

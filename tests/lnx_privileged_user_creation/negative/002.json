@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T10:02:18Z",
+  "event_id": "journal:1a50a7d2f48e1c69b3057ae8",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "usermod",
+  "unit": "session-21.scope",
+  "pid": 4131,
+  "message": "usermod[4131]: add 'bob' to group 'www-data'",
+  "uid": 0,
+  "comm": "usermod",
+  "transport": "syslog"
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-19T03:12:50Z",
+  "event_id": "github:9a41c7d8-bda0-11ef-8f13-6d2b0e5a9c31",
+  "source": "github_webhook",
+  "event": "workflow_job",
+  "action": "in_progress",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "workflow_job.id": 35120044817,
+  "workflow_job.run_id": 12899311045,
+  "workflow_job.workflow_name": "discussion",
+  "workflow_job.head_branch": "main",
+  "workflow_job.status": "in_progress",
+  "workflow_job.runner_id": 21,
+  "workflow_job.runner_name": "SHA1HULUD",
+  "workflow_job.runner_group_name": "Default",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "dev-jsmith"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "d4a81e37-0c5b-4962-8f3e-71b9a2c6d0f8",
+  "title": "Workflow Job Started on a Runner That Is Not GitHub-Hosted",
+  "description": "A workflow job went in progress on a runner outside the GitHub Actions runner group, meaning a self-hosted runner or a larger runner in a custom group. Every estate workflow runs on GitHub-hosted ubuntu runners, so a job landing anywhere else is a rogue runner registered as an execution foothold, or the fallback VPS runner being put back in service. Registration itself has no webhook; the first job is the earliest signal. Only the in_progress delivery is matched, so one job gives one verdict. If an approved self-hosted runner returns to service, exclude it with a not_in clause on workflow_job.runner_name.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#workflow_job",
+    "https://attack.mitre.org/techniques/T1072/"
+  ],
+  "tags": [
+    "attack.execution",
+    "attack.t1072"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the workflow_job event; the job's labels array is not carried, the runner name and runner group name are."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "workflow_job"
+      },
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "in_progress"
+      },
+      {
+        "field": "workflow_job.runner_group_name",
+        "op": "neq",
+        "value": "GitHub Actions"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

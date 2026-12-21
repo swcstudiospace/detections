@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-19T02:53:48Z",
+  "event_id": "github:7d103c58-bd9f-11ef-95f7-63ae9041302b",
+  "source": "github_webhook",
+  "event": "branch_protection_rule",
+  "action": "edited",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/detections",
+  "actor": "dev-jsmith",
+  "rule.id": 51240321,
+  "rule.name": "main",
+  "rule.admin_enforced": true,
+  "rule.pull_request_reviews_enforcement_level": "off",
+  "rule.required_status_checks_enforcement_level": "everyone",
+  "rule.allow_force_pushes_enforcement_level": "off",
+  "changes.pull_request_reviews_enforcement_level.from": "non_admins",
+  "repository.full_name": "swcstudiospace/detections",
+  "sender.login": "dev-jsmith"
+}

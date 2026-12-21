@@ -1,0 +1,45 @@
+title: Reverse Shell or Exfiltration Command Line Run Through Sudo
+id: b84f20c6-97e3-4d15-8f6a-3c2e71d9a05b
+status: test
+description: Detects a sudo COMMAND line that opens a reverse shell or ships a file off the host - a bash /dev/tcp redirect, netcat or socat with an exec option, a named pipe fed to netcat, a download piped straight into a shell, a curl upload, or a python one-liner that joins a socket to a shell. Commands typed inside an existing root shell or run without sudo never reach the journal, so this covers the sudo boundary only.
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+    - https://attack.mitre.org/techniques/T1048/003/
+    - https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.execution
+    - attack.exfiltration
+    - attack.t1059.004
+    - attack.t1048.003
+logsource:
+    product: linux
+    service: sudo
+detection:
+    sudo_command:
+        identifier: sudo
+        message|contains: 'COMMAND='
+    cmd_dev_tcp:
+        message|re: '/dev/(tcp|udp)/[A-Za-z0-9]'
+    cmd_netcat_exec:
+        message|re: '\b(nc|ncat|netcat)\b.*\s(-[A-Za-z]*[ec]|--exec|--sh-exec)\s'
+    cmd_socat_exec:
+        message|re: '\bsocat\b.*\b(exec|EXEC|system|SYSTEM):'
+    cmd_fifo_netcat:
+        message|re: '\bmkfifo\b.*\b(nc|ncat|netcat)\b'
+    cmd_pipe_to_shell:
+        message|re: '\b(curl|wget)\b[^|]*\|\s?(ba|da|z)?sh\b'
+    cmd_curl_upload:
+        message|re: '\bcurl\b.*\s(-T|--upload-file|--data-binary\s@|-F\s\S+=@)'
+    cmd_python_socket_shell:
+        message|contains|all:
+            - 'python'
+            - ' -c '
+            - 'socket'
+        message|re: '(pty\.spawn|subprocess|os\.dup2)'
+    condition: sudo_command and 1 of cmd_*
+falsepositives:
+    - Vendor installers that pipe a download into a shell (Docker, Tailscale, rustup)
+    - Backup or release jobs that upload with curl -T or a multipart form
+level: high

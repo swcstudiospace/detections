@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T08:02:11Z",
+  "event_id": "journal:1a4b02f6a8d35c1e97b04d2f",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-20.scope",
+  "pid": 7790,
+  "message": "sudo[7790]:   deploy : TTY=pts/2 ; PWD=/srv/web ; USER=root ; COMMAND=/usr/bin/docker run -d --name web -p 8080:80 -v /srv/web/html:/usr/share/nginx/html:ro nginx:1.27",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

@@ -1,0 +1,7 @@
+{
+  "kind": "note",
+  "action": "queue.complete",
+  "actor": "rogue-session",
+  "assignee": "coordinator",
+  "work_order": "wo-1043"
+}

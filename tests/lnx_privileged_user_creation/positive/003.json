@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T03:24:51Z",
+  "event_id": "journal:1a31e9a35c0f7b48d2e6915c",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "gpasswd",
+  "unit": "session-14.scope",
+  "pid": 4188,
+  "message": "gpasswd[4188]: user bob added by root to group sudo",
+  "uid": 0,
+  "comm": "gpasswd",
+  "transport": "syslog"
+}

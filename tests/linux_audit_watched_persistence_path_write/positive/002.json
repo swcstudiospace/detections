@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-19T02:46:12Z",
+  "event_id": "journal:1a2c5be07f194d3a86c0e2b9",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "audit",
+  "pid": 51310,
+  "message": "audit[51310]: SYSCALL arch=c000003e syscall=257 success=yes exit=4 a0=ffffff9c a1=5581c2d3f6b0 a2=241 a3=1a0 items=2 ppid=51288 pid=51310 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts2 ses=15 comm=\"cp\" exe=\"/usr/bin/cp\" subj=unconfined key=\"persist_sudoers\"",
+  "uid": 0,
+  "comm": "cp",
+  "transport": "audit"
+}

@@ -1,0 +1,65 @@
+# Detection-as-Code evaluator. Repository copy of
+# /etc/systemd/system/detections-evaluator.service (ops/vps/README.md).
+#
+# The runner executes Python from /opt/detections at the commit on origin/main,
+# so this unit is the boundary on what a commit to main can reach on the host:
+# an unprivileged user, a read-only filesystem apart from the checkout and the
+# state directory, no capabilities, and outbound IP for the HTTPS fetch.
+[Unit]
+Description=Detection-as-Code evaluator (pySigma, shadow mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=detections
+Group=detections
+UMask=0027
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/local/bin/detections-evaluator-run
+TimeoutStartSec=15min
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=detections-evaluator
+
+# Filesystem: everything read-only except the checkout and the state directory.
+# /opt/org-github and /opt/detections-venv are read through ProtectSystem=strict.
+ProtectSystem=strict
+ReadWritePaths=/opt/detections /var/lib/detections-evaluator
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectProc=invisible
+
+# Privileges
+NoNewPrivileges=true
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RemoveIPC=true
+
+# Kernel
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+
+# Network: DNS and the HTTPS fetch only need IP and local sockets.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+# System calls
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Resources: a runaway evaluation fails the unit instead of the host.
+MemoryMax=1G
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

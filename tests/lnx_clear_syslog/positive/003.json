@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:10:11Z",
+  "event_id": "journal:1a307f2d6b9c0e47a815d3f0",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: audit: type=1305 audit(1797649811.482:913): op=set audit_enabled=0 old=1 auid=0 ses=14 subj=unconfined res=1",
+  "transport": "kernel"
+}

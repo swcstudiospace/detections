@@ -1,6 +1,9 @@
 {
-  "service": "sudo",
-  "user": "deploy",
-  "target_user": "root",
-  "command": "/usr/bin/zsh -i"
+  "timestamp": "2026-12-19T02:45:31Z",
+  "event_id": "journal:8a2f6c4e1d9b7035c6e4f2a1",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 844,
+  "message": "sudo[844]:      ove : TTY=pts/1 ; PWD=/home/ove ; USER=root ; COMMAND=/usr/bin/zsh -i"
 }

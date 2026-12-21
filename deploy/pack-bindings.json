@@ -59,6 +59,72 @@
       "stem": "stack_ci_failure_burst",
       "target": "vps-evaluator",
       "mode": "shadow"
+    },
+    {
+      "id": "5b1e7c92-3d4a-4f68-9a17-c2e08d6f4b31",
+      "stem": "stack_actions_unbaselined_workflow_run",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "e7402a6d-91c8-4b3f-8d25-6fa1037be9c4",
+      "stem": "github_workflow_file_pushed",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "2c9d5f18-a6e3-47b0-b1c4-08f7d32a6e59",
+      "stem": "github_webhook_branch_protection_removed",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "90f3b6a1-5e27-4c8d-a94f-3b1d7e60c285",
+      "stem": "github_webhook_branch_protection_weakened",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "d4a81e37-0c5b-4962-8f3e-71b9a2c6d0f8",
+      "stem": "github_self_hosted_runner_job",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "6f2e0b9c-84d1-4a75-9c63-e5a17f3b28d0",
+      "stem": "github_repository_publicized",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "a3c75d04-f19e-4b82-b6d7-2940e8c1f56a",
+      "stem": "github_deploy_key_write_access_created",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "1d86f4e2-7b03-4ac9-8e51-d6c39a0f724b",
+      "stem": "github_webhook_org_member_added",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "c05a9e73-2f6d-41b8-a37c-9e4b1d85f206",
+      "stem": "github_webhook_secret_scanning_disabled",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "784b3c1f-d9a0-4e56-b28f-5c07e6a3914d",
+      "stem": "github_webhook_push_protection_disabled",
+      "target": "vps-evaluator",
+      "mode": "shadow"
+    },
+    {
+      "id": "f19d6a45-3e82-4d07-95bc-a8046c2e7b13",
+      "stem": "stack_queue_complete_actor_mismatch",
+      "target": "vps-evaluator",
+      "mode": "shadow"
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T09:10:12Z",
+  "event_id": "journal:1a4e90c27d5b8f3e60a1d4b9",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-21.scope",
+  "pid": 61877,
+  "message": "sudo[61877]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T09:42:08Z",
+  "event_id": "journal:1a4f7c58e0b6a14d97c3e52f",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-21.scope",
+  "pid": 62125,
+  "message": "sudo[62125]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/sbin/auditctl -l",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

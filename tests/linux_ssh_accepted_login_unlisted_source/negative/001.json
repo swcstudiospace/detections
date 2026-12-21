@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:41:01Z",
+  "event_id": "journal:1a2b39f4c6e80b1d3a5c7e92",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd",
+  "unit": "ssh.service",
+  "pid": 48207,
+  "message": "sshd[48207]: Connection closed by authenticating user root 203.0.113.47 port 40098 [preauth]",
+  "uid": 0,
+  "comm": "sshd",
+  "transport": "syslog"
+}
