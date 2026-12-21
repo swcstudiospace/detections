@@ -70,16 +70,18 @@ backup=/root/detections-evaluator-rollback
 install -d -m 0700 "$backup"
 stat -c '%a %U:%G %n' /var/lib/detections-evaluator /var/lib/detections-evaluator/* > "$backup/state-modes.txt"
 
-chown -R detections:detections /opt/detections /var/lib/detections-evaluator
+chown -R detections:detections /opt/detections
+chown root:detections /var/lib/detections-evaluator
+chown root:detections /var/lib/detections-evaluator/events.jsonl
 chmod 2770 /var/lib/detections-evaluator
 chmod 0660 /var/lib/detections-evaluator/events.jsonl
 ```
 
-- Producers that run as root keep appending to `events.jsonl` unchanged; root is not
-  subject to the file modes. The directory is setgid `detections`, so a file a producer
-  creates there (first write, rotation) gets group `detections`; the producer must create
-  it group-readable (umask `027` or looser) or the evaluator cannot read it and the unit
-  fails.
+- The producer units run as root with every capability dropped, so they can only use
+  files root owns: the state directory and `events.jsonl` are `root:detections`, and the
+  inbox writer sets `0660` on every append and rewrite. The directory is setgid
+  `detections` (2770), so the evaluator (`detections`) reads the inbox and writes
+  verdicts through the group, and a file created there inherits group `detections`.
 - A producer or a reader of `verdicts.jsonl` that does not run as root must be a member
   of group `detections`.
 - `/opt/org-github` and `/opt/detections-venv` stay root-owned and must be readable, not
