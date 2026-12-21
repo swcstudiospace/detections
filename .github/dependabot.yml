@@ -1,0 +1,24 @@
+# Dependabot for detections. This repo had no dependabot.yml until 2026-12-21,
+# so action pins were never bumped automatically (found in Run 11 scouting).
+# There are no pip manifests here (pack_runner is stdlib-only); the org repo's
+# hash-locked toolchains are bumped from the org repo's own dependabot.yml.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
