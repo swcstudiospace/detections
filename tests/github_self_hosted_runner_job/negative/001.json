@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-19T03:15:20Z",
+  "event_id": "github:9b02e1a4-bda0-11ef-9d27-1c7f4a8b3e52",
+  "source": "github_webhook",
+  "event": "workflow_job",
+  "action": "in_progress",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "workflow_job.id": 35120051120,
+  "workflow_job.run_id": 12899320991,
+  "workflow_job.workflow_name": "Muse Review",
+  "workflow_job.head_branch": "feat/x",
+  "workflow_job.status": "in_progress",
+  "workflow_job.runner_id": 1000000482,
+  "workflow_job.runner_name": "GitHub Actions 1000000482",
+  "workflow_job.runner_group_name": "GitHub Actions",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "dev-jsmith"
+}

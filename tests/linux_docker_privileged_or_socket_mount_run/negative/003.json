@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T08:07:02Z",
+  "event_id": "journal:1a4b2e60d9f1b47c3a85c7e9",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-20.scope",
+  "pid": 7815,
+  "message": "sudo[7815]:   deploy : TTY=pts/2 ; PWD=/srv/web ; USER=root ; COMMAND=/usr/bin/docker exec -it web sh",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

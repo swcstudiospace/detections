@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-19T10:05:47Z",
+  "event_id": "github:e25d8eb2-bda3-11ef-bd4a-8a0c2e406279",
+  "source": "github_webhook",
+  "event": "membership",
+  "action": "added",
+  "org": "swcstudiospace",
+  "repo": "",
+  "actor": "SomeRandmGuyy",
+  "scope": "team",
+  "member.login": "ove",
+  "team.name": "platform",
+  "organization.login": "swcstudiospace",
+  "sender.login": "SomeRandmGuyy"
+}

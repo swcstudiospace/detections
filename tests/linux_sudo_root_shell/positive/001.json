@@ -1,6 +1,9 @@
 {
-  "service": "sudo",
-  "user": "ove",
-  "target_user": "root",
-  "command": "/bin/bash"
+  "timestamp": "2026-12-19T02:43:10Z",
+  "event_id": "journal:5d0c1a7e9b3f4c2d8e6a1b07",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 812,
+  "message": "sudo[812]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash"
 }

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T02:41:07Z",
+  "event_id": "journal:1a2b3c5d7e9f01a2b4c6d8e0",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd",
+  "unit": "ssh.service",
+  "pid": 48213,
+  "message": "sshd[48213]: Accepted publickey for root from 203.0.113.47 port 40122 ssh2: ED25519 SHA256:Zk3v0n1cRk0q8mJ2yYt5pQx7uWb4eH9sLd6fGa1oCnE",
+  "uid": 0,
+  "comm": "sshd",
+  "transport": "syslog",
+  "source_ip": "203.0.113.47"
+}

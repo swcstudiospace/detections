@@ -1,0 +1,57 @@
+[
+  {
+    "timestamp": "2026-12-19T09:00:00Z",
+    "event_id": "journal:b2000000000000000000d001",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 50201,
+    "message": "sshd[50201]: Invalid user depoly from 198.51.100.61 port 52210",
+    "source_ip": "198.51.100.61"
+  },
+  {
+    "timestamp": "2026-12-19T09:00:30Z",
+    "event_id": "journal:b2000000000000000000d002",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 50207,
+    "message": "sshd[50207]: Invalid user deply from 198.51.100.61 port 52224",
+    "source_ip": "198.51.100.61"
+  },
+  {
+    "timestamp": "2026-12-19T09:01:00Z",
+    "event_id": "journal:b2000000000000000000d003",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 50212,
+    "message": "sshd[50212]: Invalid user admin from 192.0.2.88 port 41500",
+    "source_ip": "192.0.2.88"
+  },
+  {
+    "timestamp": "2026-12-19T09:01:10Z",
+    "event_id": "journal:b2000000000000000000d004",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 50215,
+    "message": "sshd[50215]: Invalid user admin from 192.0.2.89 port 41511",
+    "source_ip": "192.0.2.89"
+  },
+  {
+    "timestamp": "2026-12-19T09:01:30Z",
+    "event_id": "journal:b2000000000000000000d005",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 50219,
+    "message": "sshd[50219]: Accepted publickey for deploy from 198.51.100.61 port 52240 ssh2: ED25519 SHA256:Zk3v0n1cRk0q8mJ2yYt5pQx7uWb4eH9sLd6fGa1oCnE",
+    "source_ip": "198.51.100.61"
+  }
+]

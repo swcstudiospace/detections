@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:50:40Z",
+  "event_id": "journal:1a2e19b3e7f04c6d5a82901c",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Started ssh.service - OpenBSD Secure Shell server.",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

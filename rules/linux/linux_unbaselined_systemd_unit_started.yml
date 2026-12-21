@@ -1,0 +1,38 @@
+title: Systemd Started a Service or Timer Off the Unit Baseline
+id: 2e6a41f9-d5b8-4c73-b190-8a47f3e65c12
+status: test
+description: Detects the system manager (PID 1) starting a service or timer unit whose name is not on this rule's baseline of estate and stock operating-system units - the journal trace of a planted persistence unit, which usually borrows a plausible system name. The baseline lives in the filter_baseline selections and is extended in this file when a unit is added to the host on purpose. Unit names appear in the start line only when systemd's StatusUnitFormat is combined or name, which is the Ubuntu default.
+references:
+    - https://attack.mitre.org/techniques/T1543/002/
+    - https://attack.mitre.org/techniques/T1053/006/
+    - https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1543.002
+    - attack.t1053.006
+logsource:
+    product: linux
+    service: systemd
+detection:
+    # The unit name must end the token: 'ssh.service.d-helper.service' is a valid
+    # unit name and must not pass as 'ssh.service'.
+    sel_start:
+        identifier: systemd
+        message|re: '^systemd\[1\]: (Starting|Started) [^ ]+\.(service|timer)( - |\.$|\.\.\.$)'
+    filter_baseline_estate:
+        message|re: '^systemd\[1\]: (Starting|Started) (detections-actions-producer|detections-deadman|detections-evaluator|detections-journal-producer|hermes-bridge|substrate-skills-sync|ultrathink-web)\.(service|timer)( - |\.$|\.\.\.$)'
+    filter_baseline_os:
+        message|re:
+            - '^systemd\[1\]: (Starting|Started) (apt-daily|apt-daily-upgrade|dpkg-db-backup|e2scrub_all|e2scrub_reap|fstrim|fwupd-refresh|logrotate|man-db|motd-news|sysstat-collect|sysstat-summary|ua-timer|update-notifier-download|update-notifier-motd)\.(service|timer)( - |\.$|\.\.\.$)'
+            - '^systemd\[1\]: (Starting|Started) (apparmor|apport|blk-availability|chrony|cloud-config|cloud-final|cloud-init|cloud-init-local|console-setup|containerd|cron|dbus|docker|finalrd|grub-common|grub-initrd-fallback|irqbalance|keyboard-setup|kmod-static-nodes|lvm2-monitor|multipathd|networkd-dispatcher|polkit|qemu-guest-agent|rsyslog|setvtrgb|snapd|snapd\.apparmor|snapd\.seeded|ssh|sysstat|tailscaled|udisks2|ufw|unattended-upgrades)\.(service|timer)( - |\.$|\.\.\.$)'
+            - '^systemd\[1\]: (Starting|Started) systemd-(binfmt|fsck-root|fsckd|hostnamed|journal-flush|journald|logind|machine-id-commit|modules-load|networkd|networkd-wait-online|random-seed|remount-fs|resolved|sysctl|sysusers|timedated|timesyncd|tmpfiles-clean|tmpfiles-setup|tmpfiles-setup-dev|tmpfiles-setup-dev-early|udev-settle|udev-trigger|udevd|update-utmp|update-utmp-runlevel|user-sessions)\.(service|timer)( - |\.$|\.\.\.$)'
+    filter_template_instance:
+        message|re: '^systemd\[1\]: (Starting|Started) ((user|user-runtime-dir)@[0-9]+|(getty|serial-getty)@tty[A-Za-z0-9]+|modprobe@[a-z0-9_]+|systemd-fsck@[^ ]+)\.service( - |\.$|\.\.\.$)'
+    condition: sel_start and not 1 of filter_*
+falsepositives:
+    - Units added by a package install or upgrade that are not yet on the baseline
+    - Transient run-*.service units created by systemd-run
+level: medium

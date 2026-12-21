@@ -1,0 +1,41 @@
+{
+  "id": "f19d6a45-3e82-4d07-95bc-a8046c2e7b13",
+  "title": "Stack Work-Order Completed by an Actor Other Than the Assignee",
+  "description": "Detects a queue.complete stack event whose actor differs from the event's assignee. stack_queue_claim_actor_mismatch watches the claim; this is the closing half of the same ledger: a work order marked complete by an actor it was never assigned to records work the assignee did not do, or closes it so that nobody does. Either a routing defect or an actor operating outside its assignment, and worth seeing in shadow.",
+  "status": "test",
+  "level": "medium",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://github.com/swcstudiospace/.github/blob/main/docs/catalogue.md",
+    "https://attack.mitre.org/techniques/T1565/001/"
+  ],
+  "tags": [
+    "attack.impact",
+    "attack.t1565.001"
+  ],
+  "logsource": {
+    "product": "stack",
+    "service": "events",
+    "telemetry": "Stack event stream (Substrate/Swarm task-store and queue events; same event shape as the stack_queue_claim_actor_mismatch fixtures: kind/action/actor/assignee/work_order fields)"
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "queue.complete"
+      },
+      {
+        "field": "actor",
+        "op": "neq_field",
+        "other_field": "assignee"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

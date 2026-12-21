@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:04:15Z",
+  "event_id": "journal:1a30287a3c1e94f0d5b62c7e",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: rk: module license 'unspecified' taints kernel.",
+  "transport": "kernel"
+}

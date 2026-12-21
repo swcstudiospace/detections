@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T03:21:09Z",
+  "event_id": "journal:1a31c4e07b9a2d5f38c6104b",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "usermod",
+  "unit": "session-14.scope",
+  "pid": 4120,
+  "message": "usermod[4120]: add 'bob' to group 'docker'",
+  "uid": 0,
+  "comm": "usermod",
+  "transport": "syslog"
+}

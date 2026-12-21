@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-19T03:09:22Z",
+  "event_id": "github:0a1b2c3d-bda5-11ef-8d14-2b4c6d8e0f15",
+  "source": "github_webhook",
+  "event": "security_and_analysis",
+  "action": "",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "repository.full_name": "swcstudiospace/.github",
+  "repository.security_and_analysis.secret_scanning.status": "enabled",
+  "repository.security_and_analysis.secret_scanning_push_protection.status": "disabled",
+  "repository.security_and_analysis.dependabot_security_updates.status": "enabled",
+  "sender.login": "dev-jsmith"
+}

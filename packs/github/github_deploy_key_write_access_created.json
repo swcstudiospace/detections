@@ -1,0 +1,51 @@
+{
+  "id": "a3c75d04-f19e-4b82-b6d7-2940e8c1f56a",
+  "title": "Deploy Key With Write Access Created",
+  "description": "A deploy key that is not read-only was added to a repository, as delivered by the org webhook. A write deploy key is a standing credential that pushes to the repository outside any user account, survives the removal of the person who added it, and is not covered by SSO or 2FA. Continuous-delivery jobs that genuinely push and key rotation fire as well.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#deploy_key",
+    "https://attack.mitre.org/techniques/T1098/001/"
+  ],
+  "tags": [
+    "attack.persistence",
+    "attack.t1098.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the deploy_key event; key.read_only is the payload's boolean."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "deploy_key"
+      },
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "created"
+      },
+      {
+        "field": "key.read_only",
+        "op": "eq",
+        "value": false
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

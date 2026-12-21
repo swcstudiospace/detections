@@ -1,0 +1,38 @@
+title: Write to an Audit-Watched Persistence Path
+id: 7d3e9b52-4c1a-4f86-9a2d-e15c08b6f347
+status: test
+description: Detects a successful system call on a path the host's audit watch rules key as a persistence location - root's authorized_keys (persist_authkeys), sudoers and sudoers.d (persist_sudoers), /etc/ld.so.preload (persist_preload), /etc/systemd/system (persist_unit) and /etc/cron.d (persist_cron). The kernel writes one SYSCALL record per matching call and journald carries it under the audit identifier, so one event decides. The journal holds no file-write signal unless the watch rules are loaded with exactly these keys.
+references:
+    - https://attack.mitre.org/techniques/T1098/004/
+    - https://man7.org/linux/man-pages/man8/auditctl.8.html
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.004
+    - attack.t1548.003
+    - attack.t1574.006
+    - attack.t1543.002
+    - attack.t1053.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    # A rule-load record (CONFIG_CHANGE op=add_rule) carries the same key but is
+    # not a write, and a denied call (success=no) changed nothing.
+    sel_syscall:
+        identifier: audit
+        message|contains|all:
+            - ': SYSCALL '
+            - ' success=yes '
+    sel_key:
+        message|re: ' key="persist_(authkeys|sudoers|preload|unit|cron)"'
+    filter_package_manager:
+        message|contains: ' exe="/usr/bin/dpkg" '
+    condition: all of sel_* and not 1 of filter_*
+falsepositives:
+    - Administrators editing sudoers, unit files or cron.d entries by hand or through configuration management
+    - cloud-init rewriting root's authorized_keys at first boot
+    - Package maintainer scripts that write through a program other than dpkg
+level: high

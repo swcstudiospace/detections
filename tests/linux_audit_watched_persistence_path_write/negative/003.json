@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-19T06:25:44Z",
+  "event_id": "journal:1a3d92b750e4c86f1a0d7e23",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "audit",
+  "pid": 60217,
+  "message": "audit[60217]: SYSCALL arch=c000003e syscall=82 success=yes exit=0 a0=55d0a7c4e2f0 a1=55d0a7c4e310 a2=0 a3=0 items=4 ppid=60190 pid=60217 auid=4294967295 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=4294967295 comm=\"dpkg\" exe=\"/usr/bin/dpkg\" subj=unconfined key=\"persist_cron\"",
+  "uid": 0,
+  "comm": "dpkg",
+  "transport": "audit"
+}

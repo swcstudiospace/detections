@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:06:29Z",
+  "event_id": "journal:1a30553e9a1c4b7d2f86a0e3",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: Lockdown: modprobe: unsigned module loading is restricted; see man kernel_lockdown.7",
+  "transport": "kernel"
+}

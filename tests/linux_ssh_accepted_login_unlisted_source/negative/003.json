@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T08:15:27Z",
+  "event_id": "journal:1a4b6f08e2a9d4c7b15360fa",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd",
+  "unit": "ssh.service",
+  "pid": 48455,
+  "message": "sshd[48455]: Accepted publickey for ove from fd7a:115c:a1e0::5b01:c0a port 52110 ssh2: ED25519 SHA256:Hy4nB7cT1qWz9Xe2Vr6Ls0MdKf3JuPa8GiOo5EtYhNc",
+  "uid": 0,
+  "comm": "sshd",
+  "transport": "syslog",
+  "source_ip": "fd7a:115c:a1e0::5b01:c0a"
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T03:00:00Z",
+  "event_id": "journal:1a2f8d07a6b4e93c15d0f72b",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "systemd",
+  "unit": "init.scope",
+  "pid": 1,
+  "message": "systemd[1]: Starting detections-journal-producer.service - Detections journald producer...",
+  "uid": 0,
+  "comm": "systemd",
+  "transport": "journal"
+}

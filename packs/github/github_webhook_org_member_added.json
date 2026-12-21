@@ -1,0 +1,49 @@
+{
+  "id": "1d86f4e2-7b03-4ac9-8e51-d6c39a0f724b",
+  "title": "Organisation Member Added or Invited",
+  "description": "A user was added to the GitHub organisation or invited to it, as delivered by the org webhook. This is the webhook-shaped equivalent of the Sigma rule github_new_org_member, whose audit-log source has no feed. A new member inherits the organisation's base repository permission, so an unexpected one is a persistence path. Legitimate onboarding fires as well.",
+  "status": "test",
+  "level": "medium",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#organization",
+    "https://attack.mitre.org/techniques/T1136/003/"
+  ],
+  "tags": [
+    "attack.persistence",
+    "attack.t1136.003"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the organization event."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "organization"
+      },
+      {
+        "field": "action",
+        "op": "in",
+        "values": [
+          "member_added",
+          "member_invited"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

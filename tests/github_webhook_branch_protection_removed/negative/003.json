@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-19T09:26:13Z",
+  "event_id": "github:7d084080-bd9f-11ef-836f-4a6c8e0f2cdb",
+  "source": "github_webhook",
+  "event": "branch_protection_configuration",
+  "action": "enabled",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "SomeRandmGuyy",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "SomeRandmGuyy"
+}

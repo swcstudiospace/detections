@@ -1,0 +1,5 @@
+{
+  "action": "protected_branch.update_admin_enforced",
+  "repo": "swcstudiospace/detections",
+  "actor": "SomeRandmGuyy"
+}

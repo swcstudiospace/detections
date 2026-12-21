@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:55:47Z",
+  "event_id": "journal:1a2f5c07e3b18d9a4f62c0e5",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-14.scope",
+  "pid": 7748,
+  "message": "sudo[7748]:   deploy : TTY=pts/2 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/nsenter -t 1 -m -u -i -n -p -- /bin/bash",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

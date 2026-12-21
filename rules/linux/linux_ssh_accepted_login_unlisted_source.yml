@@ -1,0 +1,31 @@
+title: SSH Login Accepted From Outside the Tailnet
+id: c36d7a1e-08f4-4e9b-9c5f-21b8e4d0a796
+status: test
+description: Detects sshd accepting a login whose source address is outside the tailnet range (100.64.0.0/10 and the Tailscale IPv6 prefix fd7a:115c:a1e0::/48), the only network administrators of this host log in from. A stolen key, a key planted in authorized_keys or a guessed password all end in this one line, so one event decides. Logins over loopback are not exempt because a reverse tunnel arrives that way.
+references:
+    - https://attack.mitre.org/techniques/T1078/003/
+    - https://tailscale.com/kb/1015/100.x-addresses
+author: Spectrum Web Co (Omega Prime)
+date: 2026-12-20
+tags:
+    - attack.initial-access
+    - attack.persistence
+    - attack.t1078.003
+    - attack.t1098.004
+logsource:
+    product: linux
+    service: sshd
+detection:
+    # OpenSSH 9.8 and later log the session under the sshd-session identifier.
+    sel_accepted:
+        identifier:
+            - sshd
+            - sshd-session
+        message|re: '^sshd(-session)?\[[0-9]+\]: Accepted [a-z/-]+ for [^ ]+ from [^ ]+ port '
+    filter_tailnet:
+        message|re: ' from (100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+|fd7a:115c:a1e0:[0-9a-f:]+) port '
+    condition: sel_accepted and not filter_tailnet
+falsepositives:
+    - An administrator logging in from a public address while the tailnet is down
+    - Deploy jobs that reach the host over SSH from GitHub-hosted runners
+level: high

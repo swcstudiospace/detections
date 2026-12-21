@@ -1,6 +1,9 @@
 {
-  "service": "sudo",
-  "user": "ove",
-  "target_user": "root",
-  "command": "/usr/bin/systemctl restart ultrathink-web"
+  "timestamp": "2026-12-19T08:02:11Z",
+  "event_id": "journal:17b3e5a9c0d2f4681a3c5e70",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "pid": 7790,
+  "message": "sudo[7790]:      ove : TTY=pts/2 ; PWD=/home/ove ; USER=root ; COMMAND=/usr/bin/systemctl restart ultrathink-web"
 }

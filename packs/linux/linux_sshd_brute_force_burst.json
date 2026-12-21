@@ -1,7 +1,7 @@
 {
   "id": "9ddbaa7c-6a1f-49e6-95f1-4ad2e21a5b18",
   "title": "SSH Brute-Force Burst Against the VPS",
-  "description": "Aggregates sshd 'Failed password' events from the VPS auth journal: five or more failures from one source IP inside ten minutes. The VPS is the estate's control plane (every connector rides it), so credential guessing against it is a first-class detection, not noise.",
+  "description": "Aggregates sshd authentication-failure lines from the VPS journal: five or more from one source IP inside ten minutes. Counts 'Failed password' (password auth) and, for a key-only sshd where that line never appears, 'Invalid user', 'Connection closed by authenticating user' and 'maximum authentication attempts exceeded'. A password attempt for an unknown user logs both 'Invalid user' and 'Failed password' and so counts twice. The VPS is the estate's control plane (every connector rides it), so credential guessing against it is a first-class detection, not noise.",
   "status": "test",
   "level": "high",
   "author": "Spectrum Web Co (Omega Prime)",
@@ -23,8 +23,8 @@
     "clauses": [
       {
         "field": "message",
-        "op": "contains",
-        "value": "Failed password"
+        "op": "regex",
+        "value": "Failed password|Invalid user |Connection closed by authenticating user |maximum authentication attempts exceeded"
       }
     ],
     "aggregate": {

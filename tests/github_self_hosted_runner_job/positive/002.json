@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-19T04:02:19Z",
+  "event_id": "github:9ab2e8fc-bda0-11ef-9024-8f4d2071be53",
+  "source": "github_webhook",
+  "event": "workflow_job",
+  "action": "in_progress",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/detections",
+  "actor": "SomeRandmGuyy",
+  "workflow_job.id": 35120102266,
+  "workflow_job.run_id": 12899377120,
+  "workflow_job.workflow_name": "Muse Review",
+  "workflow_job.head_branch": "feat/x",
+  "workflow_job.status": "in_progress",
+  "workflow_job.runner_id": 7,
+  "workflow_job.runner_name": "vps-runner-1",
+  "workflow_job.runner_group_name": "vps",
+  "repository.full_name": "swcstudiospace/detections",
+  "sender.login": "SomeRandmGuyy"
+}

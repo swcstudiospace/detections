@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-19T02:59:27Z",
+  "event_id": "github:d27d6fac-bda2-11ef-8f26-5c9d3081f264",
+  "source": "github_webhook",
+  "event": "deploy_key",
+  "action": "created",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/detections",
+  "actor": "dev-jsmith",
+  "key.id": 118204633,
+  "key.title": "ci-sync",
+  "key.read_only": false,
+  "key.created_at": "2026-12-19T02:59:27Z",
+  "repository.full_name": "swcstudiospace/detections",
+  "sender.login": "dev-jsmith"
+}

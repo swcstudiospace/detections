@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T09:40:15Z",
+  "event_id": "journal:1a4f6a07c3d92e5b814f06d3",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-21.scope",
+  "pid": 62110,
+  "message": "sudo[62110]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/journalctl -u ssh.service --since yesterday --no-pager",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

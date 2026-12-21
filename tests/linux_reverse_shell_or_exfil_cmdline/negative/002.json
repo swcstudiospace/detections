@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T09:14:37Z",
+  "event_id": "journal:1a4ea85f19c6d07b3e24f8a2",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "session-21.scope",
+  "pid": 61903,
+  "message": "sudo[61903]:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/usr/bin/nc -zv 127.0.0.1 5432",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

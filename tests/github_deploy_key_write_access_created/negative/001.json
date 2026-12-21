@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-19T03:01:40Z",
+  "event_id": "github:d2b9a130-bda2-11ef-b842-8c5d2e9f7a61",
+  "source": "github_webhook",
+  "event": "deploy_key",
+  "action": "created",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "dev-jsmith",
+  "key.id": 118204702,
+  "key.title": "vps-pull",
+  "key.read_only": true,
+  "key.created_at": "2026-12-19T03:01:40Z",
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "dev-jsmith"
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-19T02:43:51Z",
+  "event_id": "journal:1a2bf4d86c207e915a3b0c6d",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "audit",
+  "pid": 50977,
+  "message": "audit[50977]: SYSCALL arch=c000003e syscall=257 success=no exit=-13 a0=ffffff9c a1=7ffe91b04c10 a2=441 a3=1b6 items=1 ppid=50941 pid=50977 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts1 ses=14 comm=\"tee\" exe=\"/usr/bin/tee\" subj=unconfined key=\"persist_authkeys\"",
+  "uid": 1001,
+  "comm": "tee",
+  "transport": "audit"
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-19T03:02:48Z",
+  "event_id": "journal:1a3012f90b5d6c3e8a74d0b6",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "kernel",
+  "message": "kernel: reptile_module: module verification failed: signature and/or required key missing - tainting kernel",
+  "transport": "kernel"
+}

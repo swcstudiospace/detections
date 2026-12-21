@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-19T09:33:40Z",
+  "event_id": "github:7e01d616-bd9f-11ef-97f2-a7d2c4e6f842",
+  "source": "github_webhook",
+  "event": "branch_protection_rule",
+  "action": "edited",
+  "org": "swcstudiospace",
+  "repo": "swcstudiospace/.github",
+  "actor": "SomeRandmGuyy",
+  "rule.id": 51240018,
+  "rule.name": "main",
+  "rule.admin_enforced": true,
+  "rule.pull_request_reviews_enforcement_level": "everyone",
+  "rule.required_status_checks_enforcement_level": "everyone",
+  "rule.allow_force_pushes_enforcement_level": "off",
+  "changes.admin_enforced.from": false,
+  "repository.full_name": "swcstudiospace/.github",
+  "sender.login": "SomeRandmGuyy"
+}

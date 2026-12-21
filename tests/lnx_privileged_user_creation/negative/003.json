@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T10:05:40Z",
+  "event_id": "journal:1a50c18b6e3a9f05d7c2f416",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "gpasswd",
+  "unit": "session-21.scope",
+  "pid": 4190,
+  "message": "gpasswd[4190]: user bob removed by root from group sudo",
+  "uid": 0,
+  "comm": "gpasswd",
+  "transport": "syslog"
+}

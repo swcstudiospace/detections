@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-19T10:02:30Z",
+  "event_id": "github:e1ec6d8e-bda3-11ef-ac39-6f8a0c2e4057",
+  "source": "github_webhook",
+  "event": "organization",
+  "action": "member_removed",
+  "org": "swcstudiospace",
+  "repo": "",
+  "actor": "SomeRandmGuyy",
+  "membership.role": "member",
+  "membership.state": "active",
+  "membership.user.login": "helper-4471",
+  "organization.login": "swcstudiospace",
+  "sender.login": "SomeRandmGuyy"
+}

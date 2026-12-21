@@ -1,0 +1,55 @@
+{
+  "id": "2c9d5f18-a6e3-47b0-b1c4-08f7d32a6e59",
+  "title": "Branch Protection Rule or Ruleset Deleted, or Branch Protection Disabled",
+  "description": "A branch protection rule or a repository ruleset was deleted, or branch protection was disabled for a repository, as delivered by the org webhook. This is the webhook-shaped equivalent of the audit-log pack github_branch_protection_removed, which has no feed. Branch protection is the estate's merge-gate enforcement surface; removing it silently disables the 5/5 + green-CI law for a repository. Infrastructure-as-code delete-then-create cycles fire as well.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#branch_protection_rule",
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#repository_ruleset",
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#branch_protection_configuration",
+    "https://attack.mitre.org/techniques/T1562/001/"
+  ],
+  "tags": [
+    "attack.defense-evasion",
+    "attack.t1562.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the branch_protection_rule, repository_ruleset and branch_protection_configuration events."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "in",
+        "values": [
+          "branch_protection_rule",
+          "repository_ruleset",
+          "branch_protection_configuration"
+        ]
+      },
+      {
+        "field": "action",
+        "op": "in",
+        "values": [
+          "deleted",
+          "disabled"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

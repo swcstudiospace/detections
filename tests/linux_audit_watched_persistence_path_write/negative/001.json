@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-18T06:00:02Z",
+  "event_id": "journal:19ff10c3a6e84b7d2f5091ae",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "audit",
+  "message": "audit: CONFIG_CHANGE auid=4294967295 ses=4294967295 op=add_rule key=\"persist_authkeys\" list=4 res=1",
+  "transport": "audit"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "90f3b6a1-5e27-4c8d-a94f-3b1d7e60c285",
+  "title": "Branch Protection Rule or Ruleset Weakened",
+  "description": "A repository ruleset was moved off active enforcement, or a branch protection rule had admin enforcement turned off, required-review or required-status-check enforcement changed away from an enforced level, or carries a force-push allowance. The first four conditions read the previous value the webhook reports under changes; the force-push condition reads the rule's current state and so fires on every delivery for a rule that allows force pushes, including its deletion. A move between the two enforced levels (non_admins and everyone) also fires, because the runner cannot compare the old value with the new one. A lowered required approving review count is not seen. Deletions are covered by github_webhook_branch_protection_removed.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#branch_protection_rule",
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#repository_ruleset",
+    "https://attack.mitre.org/techniques/T1562/001/"
+  ],
+  "tags": [
+    "attack.defense-evasion",
+    "attack.t1562.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the branch_protection_rule and repository_ruleset events; the dotted fields are the payload's scalar leaves."
+  },
+  "query": {
+    "match": "any",
+    "clauses": [
+      {
+        "field": "changes.enforcement.from",
+        "op": "eq",
+        "value": "active"
+      },
+      {
+        "field": "changes.admin_enforced.from",
+        "op": "eq",
+        "value": true
+      },
+      {
+        "field": "changes.pull_request_reviews_enforcement_level.from",
+        "op": "in",
+        "values": [
+          "non_admins",
+          "everyone"
+        ]
+      },
+      {
+        "field": "changes.required_status_checks_enforcement_level.from",
+        "op": "in",
+        "values": [
+          "non_admins",
+          "everyone"
+        ]
+      },
+      {
+        "field": "rule.allow_force_pushes_enforcement_level",
+        "op": "in",
+        "values": [
+          "non_admins",
+          "everyone"
+        ]
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

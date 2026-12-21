@@ -1,0 +1,46 @@
+{
+  "id": "6f2e0b9c-84d1-4a75-9c63-e5a17f3b28d0",
+  "title": "Private Repository Made Public",
+  "description": "A repository's visibility was changed to public, as delivered by the org webhook. Publicizing a private repository exposes its whole history, including anything ever committed to it, and is a one-step exfiltration path for an account with admin rights. A deliberate open-sourcing fires as well; that is rare enough to alert on every one.",
+  "status": "test",
+  "level": "high",
+  "author": "Spectrum Web Co (Omega Prime)",
+  "date": "2026-12-20",
+  "references": [
+    "https://docs.github.com/en/webhooks/webhook-events-and-payloads#repository",
+    "https://attack.mitre.org/techniques/T1567/001/"
+  ],
+  "tags": [
+    "attack.exfiltration",
+    "attack.t1567.001"
+  ],
+  "logsource": {
+    "product": "github",
+    "service": "webhook",
+    "telemetry": "GitHub organisation webhook deliveries written as flat events (source github_webhook) by the webhook receiver in swcstudiospace/.github (docs/dac/event-schema.md). Emitted once the receiver is installed and the org webhook is subscribed to the repository event."
+  },
+  "query": {
+    "match": "all",
+    "clauses": [
+      {
+        "field": "source",
+        "op": "eq",
+        "value": "github_webhook"
+      },
+      {
+        "field": "event",
+        "op": "eq",
+        "value": "repository"
+      },
+      {
+        "field": "action",
+        "op": "eq",
+        "value": "publicized"
+      }
+    ]
+  },
+  "deployment": {
+    "target": "vps-evaluator",
+    "mode": "shadow"
+  }
+}

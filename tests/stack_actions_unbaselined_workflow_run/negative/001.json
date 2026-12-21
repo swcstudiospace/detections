@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-19T03:15:02Z",
+  "event_id": "actions:12899320991:1",
+  "source": "github_actions",
+  "host": "github",
+  "org": "swcstudiospace",
+  "repo": ".github",
+  "workflow": "Muse Review",
+  "conclusion": "failure",
+  "branch": "feat/x",
+  "head_sha": "1b7e44c0a9d2f38e6c5b1a7d0e4f9c2b3a8d6e15",
+  "trigger": "pull_request",
+  "run_id": 12899320991,
+  "run_url": "https://github.com/swcstudiospace/.github/actions/runs/12899320991",
+  "message": "Muse Review failure on .github@feat/x"
+}

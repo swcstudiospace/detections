@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-19T07:58:44Z",
+  "event_id": "journal:1a4a91d3b07c5e2f684a19d7",
+  "source": "journald",
+  "host": "vps",
+  "identifier": "sshd",
+  "unit": "ssh.service",
+  "pid": 48402,
+  "message": "sshd[48402]: Accepted publickey for ove from 100.101.12.7 port 51234 ssh2: ED25519 SHA256:Hy4nB7cT1qWz9Xe2Vr6Ls0MdKf3JuPa8GiOo5EtYhNc",
+  "uid": 0,
+  "comm": "sshd",
+  "transport": "syslog",
+  "source_ip": "100.101.12.7"
+}

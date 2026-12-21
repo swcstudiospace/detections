@@ -1,0 +1,57 @@
+[
+  {
+    "timestamp": "2026-12-19T02:40:00Z",
+    "event_id": "journal:a1000000000000000000c001",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 48101,
+    "message": "sshd[48101]: Invalid user admin from 203.0.113.47 port 40010",
+    "source_ip": "203.0.113.47"
+  },
+  {
+    "timestamp": "2026-12-19T02:40:20Z",
+    "event_id": "journal:a1000000000000000000c002",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 48104,
+    "message": "sshd[48104]: Invalid user oracle from 203.0.113.47 port 40022",
+    "source_ip": "203.0.113.47"
+  },
+  {
+    "timestamp": "2026-12-19T02:40:41Z",
+    "event_id": "journal:a1000000000000000000c003",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 48109,
+    "message": "sshd[48109]: Invalid user test from 203.0.113.47 port 40034",
+    "source_ip": "203.0.113.47"
+  },
+  {
+    "timestamp": "2026-12-19T02:41:03Z",
+    "event_id": "journal:a1000000000000000000c004",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 48113,
+    "message": "sshd[48113]: Invalid user ubuntu from 203.0.113.47 port 40046",
+    "source_ip": "203.0.113.47"
+  },
+  {
+    "timestamp": "2026-12-19T02:41:25Z",
+    "event_id": "journal:a1000000000000000000c005",
+    "source": "journald",
+    "host": "vps",
+    "identifier": "sshd",
+    "unit": "ssh.service",
+    "pid": 48118,
+    "message": "sshd[48118]: error: maximum authentication attempts exceeded for root from 203.0.113.47 port 40058 ssh2 [preauth]",
+    "source_ip": "203.0.113.47"
+  }
+]
