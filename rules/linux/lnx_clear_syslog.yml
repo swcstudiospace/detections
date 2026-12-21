@@ -4,17 +4,18 @@ status: test
 description: Detects specific commands commonly used to remove or empty the syslog, and commands and kernel audit records that destroy or switch off the host's other evidence stores - vacuuming or deleting the systemd journal, removing auth.log, kern.log, wtmp, btmp, lastlog or the audit log, disabling the audit system or deleting its rules
 references:
     - https://www.virustotal.com/gui/file/fc614fb4bda24ae8ca2c44e812d12c0fab6dd7a097472a35dd12ded053ab8474
-    - https://attack.mitre.org/techniques/T1070/002/
-    - https://attack.mitre.org/techniques/T1562/012/
+    - https://attack.mitre.org/techniques/T1685/006/
+    - https://attack.mitre.org/techniques/T1685/004/
 author: Max Altgelt (Nextron Systems)
 date: 2021-09-10
 modified: 2026-12-20
 tags:
     - attack.impact
-    - attack.defense-evasion
+    - attack.stealth
     - attack.t1565.001
-    - attack.t1070.002
-    - attack.t1562.012
+    - attack.t1070
+    - attack.t1685.006
+    - attack.t1685.004
 logsource:
     product: linux
 detection:
