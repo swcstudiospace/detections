@@ -354,6 +354,10 @@ jobs:
       # the PR branch, verdict check run, then GitHub auto-merge. Exit 0 only
       # when the PR merged or auto-merge is armed on a passing gate.
       - name: Run Muse review + fix loop
+        # Defense in depth beside the job-level guard: the step that holds every
+        # credential re-checks the same-repo condition itself, so a future edit
+        # to the job `if:` cannot silently expose it to fork PRs.
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           MUSE_OAUTH_TOKEN: ${{ secrets.MUSE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
@@ -375,9 +379,10 @@ jobs:
           # once REVIEWER_REF points at a driver commit that reads these.
           # QWEN_AUTH_JSON is consumed by its own install step above.
           ULTRATHINK_REVIEW_HIERARCHY: "on"
-          ULTRATHINK_CLAUDE_REVIEW_MODEL: ${{ vars.ULTRATHINK_CLAUDE_REVIEW_MODEL || 'claude-haiku-5-5' }}
-          ULTRATHINK_DEEPSEEK_REVIEW_MODEL: ${{ vars.ULTRATHINK_DEEPSEEK_REVIEW_MODEL || 'deepseek-v4-flash-vision-exp' }}
-          ULTRATHINK_OPENROUTER_MODEL: ${{ vars.ULTRATHINK_OPENROUTER_MODEL || 'meta/muse-ember-1.1:free' }}
+          # Model ids are deliberately not set here: the pinned driver carries
+          # the same defaults (claude-haiku-5-5, deepseek-v4-flash-vision-exp,
+          # meta/muse-ember-1.1:free), and a template copy that can drift from
+          # them only adds a second place to be wrong.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
